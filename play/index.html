@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEADLOCKED</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23141414'/%3E%3Crect x='3' y='2' width='10' height='9' fill='%23c9c3b5'/%3E%3Crect x='4' y='5' width='3' height='3' fill='%23101010'/%3E%3Crect x='9' y='5' width='3' height='3' fill='%23101010'/%3E%3Crect x='3' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='7' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='11' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='6' y='8' width='4' height='2' fill='%238a0f0f'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/DeadlockedPixel.woff" as="font" type="font/woff" crossorigin>
+  <script type="module" crossorigin src="/assets/play-CR78QkBr.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/journalData-DlF7816M.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-DBZn3sa5.js">
+  <link rel="stylesheet" crossorigin href="/assets/play-Bnq22nyZ.css">
+</head>
+<body>
+  <!-- loading screen while the game's script downloads (public/play/boot.js); main.js removes it -->
+  <div id="boot-loader" role="status" aria-live="polite">
+    <svg class="dl-mark" viewBox="0 0 148 55" role="img" aria-label="DEADLOCKED"><path class="dl-face" fill-rule="evenodd" d="M0 0L30 0L34 4L34 20L30 24L0 24ZM10 5L23 5L24 6L24 18L23 19L10 19ZM38 0L72 0L72 5L48 5L48 10L68 10L68 14L48 14L48 19L72 19L72 24L38 24ZM80 0L106 0L110 4L110 24L100 24L100 17L86 17L86 24L76 24L76 4ZM86 5L100 5L100 12L86 12ZM114 0L144 0L148 4L148 20L144 24L114 24ZM124 5L137 5L138 6L138 18L137 19L124 19ZM0 31L7 31L7 50L19 50L19 55L0 55ZM27 31L41 31L45 35L45 51L41 55L27 55L23 51L23 35ZM53 31L70 31L70 39L64 39L64 36L56 36L56 50L64 50L64 47L70 47L70 55L53 55L49 51L49 35ZM74 31L81 31L81 39L89 31L97 31L97 33L86 43L97 53L97 55L89 55L81 47L81 55L74 55ZM101 31L121 31L121 36L108 36L108 41L117 41L117 45L108 45L108 50L121 50L121 55L101 55ZM125 31L144 31L148 35L148 51L144 55L125 55ZM132 36L140 36L141 37L141 49L140 50L132 50Z"/><path class="dl-key" d="M31 36L37 36L39 38L39 42L36.5 44L38 50L30 50L31.5 44L29 42L29 38Z"/><path class="dl-claw" d="M126 -1L128.6 -1L96 56L95.4 56ZM134.5 -1L137.5 -1L109 50L108.2 50ZM143 2L145.4 2L121 44L120.4 44Z"/><path class="dl-bolt" d="M0 26.5H148V28.5H0Z"/></svg>
+    <div id="boot-status">Loading the game...</div>
+    <div id="boot-note"></div>
+    <button id="boot-reload" type="button">Reload</button>
+  </div>
+  <script src="/play/boot.js"></script>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <!-- Fullscreen effect overlays (outside HUD so they cover everything) -->
+    <div id="damage-vignette"></div>
+    <div id="hitmarker"></div>
+    <!-- scope overlay: drawn by CSS (hud.css #scope-overlay), class on = scope, reddot = red-dot sight -->
+    <div id="scope-overlay"></div>
+
+    <div id="underwater-tint"></div>
+    <div id="hud" class="hidden">
+
+      <div id="coords-display" class="hud-element" style="display: none;">
+        <div>X: <span id="coord-x">0.0</span></div>
+        <div>Y: <span id="coord-y">0.0</span></div>
+        <div>Z: <span id="coord-z">0.0</span></div>
+      </div>
+
+      <div id="fps-display" class="hud-element" style="display: none;">
+        FPS: <span id="fps-counter">60</span>
+      </div>
+
+      <div id="crosshair"></div>
+      <div id="item-name-display"></div>
+      <div id="loot-notification"></div>
+
+      <div id="quick-slots"></div>
+
+    </div>
+
+    <!-- Fixed-position HUD overlays (outside #hud to avoid z-index conflicts) -->
+
+    <!-- XP bar (bottom-center) -->
+    <div id="xp-bar-container">
+      <div id="xp-label"></div>
+      <div id="xp-track"><div id="xp-bar"></div></div>
+    </div>
+
+    <div id="inventory-screen">
+      <div id="inv-panel">
+        <div id="inv-header">
+          <span class="inv-title">INVENTORY</span>
+          <span class="inv-hint">Click to use · E to close</span>
+        </div>
+        <div id="inv-body">
+          <div id="inv-equip">
+            <div class="inv-equip-slot" data-equip="head"><span class="equip-label">HEAD</span></div>
+            <div class="inv-equip-slot" data-equip="chest"><span class="equip-label">CHEST</span></div>
+            <div class="inv-equip-slot" data-equip="legs"><span class="equip-label">LEGS</span></div>
+            <div class="inv-equip-slot" data-equip="feet"><span class="equip-label">FEET</span></div>
+            <div class="inv-equip-sep"></div>
+            <div class="inv-equip-slot" data-equip="offhand"><span class="equip-label">HAND</span></div>
+          </div>
+          <div id="inv-grid-area">
+            <div id="inventory-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mc-chat"></div>
+    <div id="command-console" style="display: none;">
+      <input type="text" id="console-input" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div id="death-screen" style="display: none;">
+      <div class="death-container">
+        <h1>You Died!</h1>
+        <p id="death-cause">Player died</p>
+        <p class="death-score">Score: <span id="death-score">0</span></p>
+        <div class="death-buttons">
+          <button id="respawn-btn">Respawn</button>
+          <button id="quit-btn">Title Screen</button>
+        </div>
+        <div class="death-stats">
+          <span>Parasites Purged: <b id="stat-kills">0</b></span>
+          <span>Survived: <b id="stat-time">00:00</b></span>
+          <span>Travelled: <b id="stat-distance">0</b>m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- title screen: built by src/ui/TitleScreen.js (wordmark, menu, the three doors) -->
+    <div id="main-menu" class="main-menu mc-title"></div>
+
+    <div id="error-display" class="error-display">
+      <div class="error-content">
+        <h3>Something went wrong</h3>
+        <p id="error-message"></p>
+        <div class="error-row">
+          <button id="error-copy" class="mcp-btn">Copy Report</button>
+          <button id="error-close" class="mcp-btn">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="item-hover-card">
+    <div id="ihc-inner">
+      <div class="wil-icon ihc-icon" id="ihc-icon"></div>
+      <div class="ihc-info">
+        <div class="ihc-name" id="ihc-name">Item Name</div>
+        <div class="ihc-rarity" id="ihc-rarity">COMMON</div>
+        <div class="ihc-hint">Click to pick up</div>
+      </div>
+      <div class="ihc-qty" id="ihc-qty" style="display:none"></div>
+    </div>
+  </div>
+  <!-- Berserker rage indicator -->
+
+  <!-- Readable note / journal popup -->
+  <div id="readable-popup" style="display:none;">
+    <div id="readable-inner">
+      <div id="readable-title"></div>
+      <div id="readable-body"></div>
+      <button id="readable-close">Close [E]</button>
+    </div>
+  </div>
+
+</body>
+</html>
