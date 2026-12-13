@@ -1,0 +1,682 @@
+# Sound effect credits
+
+Every sound in this folder is a recorded effect released under
+**CC0 1.0 Universal (public domain dedication)**,
+https://creativecommons.org/publicdomain/zero/1.0/ . No attribution is
+legally required; it is given here anyway. No Mojang / Minecraft audio is
+used, and none was used as a reference file: the samples were chosen by
+measuring length, loudness and spectrum against the documented character of
+each vanilla sound.
+
+The license of each source page was checked on OpenGameArt (2026-11-07 and
+2026-11-08): every page lists CC0 as its only license. The Kenney packs also
+ship a CC0 license.txt.
+
+## Processing
+
+Each file was cut from its source (mono, 44.1 kHz), high-passed at 35 Hz,
+trimmed of leading and trailing silence, given a short fade-in and a
+fade-out, and loudness-matched per category: the gain brings the active RMS
+(frames above -40 dB of the peak) to a category target (steps -17 dBFS,
+digging -16, blocks -18, mobs and player voice -15, attacks -17, items -17,
+explosions -13, cave ambience -22, rain -17), with at most 6 dB of peak
+limiting and a -1 dBFS ceiling. Encoded as Ogg Vorbis (quality 3; quality 2
+for ambience, weather and fire). Longer recordings were split into single
+events; "from Ns" is the start time in the source file. The rain loop is the
+source loop unchanged apart from gain. random/explode3 and explode4 layer a
+short bang over the low rumble of a distant explosion (both CC0).
+
+### Granular rebuilds (2026-11-08)
+
+dig/stone, dig/gravel, dig/wood, dig/grass (all variants) and
+player/fall_small, player/fall_big were rebuilt by a script: many 8-60 ms
+Hann-windowed grains are cut from the loudest moments of the listed CC0
+recordings, scheduled with an exponentially decaying density over 0.17-0.45 s
+(one stronger leading grain), band-shaped per material and loudness-matched
+as above. The goal was the dense, dry crumble of block digging instead of a
+single click or a boomy knock; fall sounds are a low body thump plus a short
+crunch layer. No Mojang audio was used or referenced.
+
+### Synthesized voices (2026-11-11)
+
+player/hurt1-4, mob/say1-10, mob/hurt1-5 and mob/death1-2 are original sounds
+made from scratch by `tools/gen-voice-sounds.py` (no recordings used): a
+glottal pulse source with pitch contour, jitter, shimmer and vocal fry, breath
+and rasp noise, and a cascade of gliding formant resonators. They replace the
+earlier CC0 recordings for those names. Run the script again to rebuild them.
+
+The zombie set (mob/say, mob/hurt, mob/death) was remade on 2026-11-24 (1.8.3)
+by the same script, still from scratch: instead of sung vowels it builds a
+threatening throat (pitch that only falls, chaotic folds with subharmonics and
+skipped pulses, an irregular false-fold rattle, loud rasp, a slack wide-band
+throat, fluid bubbles, inhaled rattles and teeth hisses).
+
+### Synthesized structure beds (2026-11-14, Part Z E-3)
+
+ambient/site_generator1, site_drip1, site_groan1 and site_wind1 are original
+seamless loops made from scratch by `tools/gen-structure-sounds.py` (no
+recordings used or referenced): a running backup generator (50 Hz hum and
+harmonics, a pulsed two-stroke chug, a rattling cowl), water dripping in a
+closed concrete room with a short comb echo, distant organic groans (low
+harmonic sweeps, low-passed for distance) with wet squelches, and wind through
+broken windows (a gusting band with narrow whistling resonances and a loose
+shutter knock). Played positionally at structures by src/core/audio/SiteBeds.js.
+
+### Synthesized ambience beds (2026-11-14, Part Z B-4)
+
+ambient/bed_wind1, bed_birds1, bed_insects1, bed_cave1 and bed_hum1 are
+original seamless loops made from scratch by `tools/gen-ambience-sounds.py`
+(no recordings used or referenced): wind is brown noise through a slowly
+wandering band-pass with gusts and a faint whistle; birds are four made-up
+songbird patterns (sine sweeps, trills, an FM warble) placed sparsely, near
+and far; insects are three pulse-train chirpers on whole-cycle carriers plus a
+soft trilling noise band; the cave bed is a low band-passed rumble with
+resonant water drips and a small comb-filter echo; the infection hum is a
+beating low drone with harmonics, a slow throb and a breathy band. Seeded,
+loudness-matched to the ambience target (active RMS -22 dBFS, -1 dBFS
+ceiling), Ogg Vorbis quality 2. Run the script again to rebuild them;
+`--report out.json` prints the analysis numbers.
+
+### More synthesized ambience beds (2026-11-17, Tier 3 T3-4)
+
+ambient/bed_surf1, bed_desert1, bed_snow1, bed_swamp1, bed_leaves1, bed_owls1,
+bed_rain_leaves1, bed_rain_roof1, bed_thunder1, bed_dino_day1 and
+bed_dino_night1 are original seamless loops made from scratch by the same
+script (`tools/gen-ambience-sounds.py --only <names>` rebuilds just these). No
+recordings, mods or sound packs were used or referenced. Surf: swells of
+band-passed noise with a rising wash, a soft-onset hiss and a low floor.
+Desert: a dry band-pass wind with sparse high sand ticks. Snow: two thin
+resonant moans drifting in pitch over a pale hiss. Swamp: made-up croaks
+(pulsed low tones with harmonics), rising bubble blips and a murky drone.
+Leaves: high band noise with a fast random flutter in gusts. Night birds:
+sparse soft hoots (a low tone with breath), near and far. Rain on leaves:
+bright hiss plus heavy decaying drips. Rain on a roof: random taps through a
+resonant filter (dull drumming) over a low band. Thunder: three slow rolling
+brown-noise rumbles with a short crackle and a faint far floor. Parasitic
+Dino forest, day: humid air, a rasping buzzing band in long swells, a whirring
+band, canopy drips and far deep calls (a gliding low formant tone, made up);
+night: a low drone, two pulsing high chorus bands, low croaks and far deep
+calls. Seeded, same loudness rules as above.
+
+### Hell ambience (2026-11-27, 1.13.0)
+
+ambient/hell_ash1, hell_soul1, hell_ember1, hell_blight1 and hell_basalt1 (one
+seamless loop per Hell biome) and the mood one-shots hell_rumble1-2,
+hell_wail1-2 and hell_crackle1-2 are original sounds made from scratch by
+`tools/gen-hell-sounds.py` (oscillators and filtered noise only; no
+recordings, mods or sound packs used or referenced). Ash Wastes: a low furnace
+roar with a slow heave and dry crackle. Soul Valley: hollow cold wind and thin
+tones that swell and fade. Ember Forest: a warm roar with dense crackle and
+pops. Blight Forest: wet bubbling over a beating low drone. Basalt Spires: a
+deep rumble, steam hiss bursts and grinding stone. Moods: a deep far rumble, a
+bent far wail with a soft echo, a short burst of crackling. Seeded, the same
+loudness rules as the beds above (moods -20 dBFS). block/hell_hiss1-2, the
+steam hiss of water meeting Hell's heat, are made by the same script (bright
+filtered noise that falls away, with a few spits; -16 dBFS).
+
+### The Pyre Shepherd (1.15.0)
+
+mob/hell_shepherd_toll1-2 (its lantern tolls: a cracked iron bell), hell_shepherd_roar1-2 (a deep hollow
+roar), hell_shepherd_erupt1-2 (the floor bursting into flame) and hell_shepherd_stoke1 (a bellows breath
+and a rising ember hiss) are original sounds made from scratch by `tools/gen-hellboss-sounds.py`
+(oscillators and filtered noise only; no recordings, mods or sound packs used or referenced). Seeded.
+
+## Sources
+
+| Pack | Author | License | Page |
+|---|---|---|---|
+| Loopable Dungeon Ambience | JaggedStone | CC0 1.0 | https://opengameart.org/content/loopable-dungeon-ambience |
+| Dripping water loop | qubodup | CC0 1.0 | https://opengameart.org/content/dripping-water-loop |
+| 37 hits/punches | qubodup | CC0 1.0 | https://opengameart.org/content/37-hitspunches |
+| 100 CC0 SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/100-cc0-sfx |
+| Fantasy Sound Effects (Tinysized SFX) | Vehicle | CC0 1.0 | https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx |
+| Swishes Sound Pack | artisticdude | CC0 1.0 | https://opengameart.org/content/swishes-sound-pack |
+| 50 RPG sound effects | Kenney (kenney.nl) | CC0 1.0 | https://opengameart.org/content/50-rpg-sound-effects |
+| 100 CC0 metal and wood SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx |
+| open chest SFX | Oiboo | CC0 1.0 | https://opengameart.org/content/open-chest-sfx |
+| 75 CC0 breaking / falling / hit sfx | rubberduck | CC0 1.0 | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| Different steps on wood, stone, leaves, gravel and mud | TinyWorlds | CC0 1.0 | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud |
+| 42 Snow and Gravel Footsteps | qubodup (recorded by Corsica_S) | CC0 1.0 | https://opengameart.org/content/42-snow-and-gravel-footsteps |
+| Water Splash and sand footsteps | Peludo | CC0 1.0 | https://opengameart.org/content/water-splash-and-sand-footsteps |
+| 80 CC0 RPG SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/80-cc0-rpg-sfx |
+| 35 wooden cracks/hits/destructions | qubodup | CC0 1.0 | https://opengameart.org/content/35-wooden-crackshitsdestructions |
+| Fire Crackling | AntumDeluge | CC0 1.0 | https://opengameart.org/content/fire-crackling |
+| Fireplace Sound loop | PagDev | CC0 1.0 | https://opengameart.org/content/fireplace-sound-loop |
+| Medieval sound effects - Weapon Textures | Ben Jaszczak & Brian Nelson (submitted by MedicineStorm) | CC0 1.0 | https://opengameart.org/content/medieval-sound-effects-weapon-textures |
+| 80 CC0 creature SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/80-cc0-creature-sfx |
+| RPG Sound Pack | artisticdude | CC0 1.0 | https://opengameart.org/content/rpg-sound-pack |
+| Liquid Bottle Drink Set | qubodup | CC0 1.0 | https://opengameart.org/content/liquid-bottle-drink-set |
+| 7 Eating Crunches | StarNinjas | CC0 1.0 | https://opengameart.org/content/7-eating-crunches |
+| Pop sounds | cogitollc | CC0 1.0 | https://opengameart.org/content/pop-sounds |
+| 40 CC0 water / splash / slime SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx |
+| Zombies Sound Pack | artisticdude | CC0 1.0 | https://opengameart.org/content/zombies-sound-pack |
+| Undead Moans | AntumDeluge | CC0 1.0 | https://opengameart.org/content/undead-moans |
+| Thwack Sounds | AntumDeluge | CC0 1.0 | https://opengameart.org/content/thwack-sounds |
+| Hurt Sound Effects | EZduzziteh | CC0 1.0 | https://opengameart.org/content/hurt-sound-effects |
+| Chunky Explosion | Joth | CC0 1.0 | https://opengameart.org/content/chunky-explosion |
+| Explosions | EZduzziteh | CC0 1.0 | https://opengameart.org/content/explosions-4 |
+| 25 CC0 bang / firework SFX | rubberduck | CC0 1.0 | https://opengameart.org/content/25-cc0-bang-firework-sfx |
+| Muffled Distant Explosion | NenadSimic | CC0 1.0 | https://opengameart.org/content/muffled-distant-explosion |
+| Bell dings/chimes | PWL | CC0 1.0 | https://opengameart.org/content/bell-dingschimes |
+| Fantozzi's Footsteps (Grass/Sand & Stone) | qubodup (recorded by Fantozzi) | CC0 1.0 | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone |
+| Walking on snow sound | IgnasD | CC0 1.0 | https://opengameart.org/content/walking-on-snow-sound |
+| 100 CC0 SFX #2 | rubberduck | CC0 1.0 | https://opengameart.org/content/100-cc0-sfx-2 |
+| 51 UI sound effects (buttons, switches and clicks) | Kenney (kenney.nl) | CC0 1.0 | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks |
+| Rain + Long Thunder | WuxiaScrub | CC0 1.0 | https://opengameart.org/content/rain-long-thunder |
+
+## Files
+
+| File | Source file | Pack | Author | License |
+|---|---|---|---|---|
+| ambient/cave1.ogg | dungeon_ambient_1.ogg (from 7s) | [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) | JaggedStone | CC0 1.0 |
+| ambient/cave2.ogg | dungeon_ambient_1.ogg (from 14s) | [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) | JaggedStone | CC0 1.0 |
+| ambient/cave3.ogg | dungeon_ambient_1.ogg (from 41s) | [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) | JaggedStone | CC0 1.0 |
+| ambient/cave4.ogg | dungeon_ambient_1.ogg (from 56s) | [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) | JaggedStone | CC0 1.0 |
+| ambient/cave5.ogg | dungeon_ambient_1.ogg (from 77s) | [Loopable Dungeon Ambience](https://opengameart.org/content/loopable-dungeon-ambience) | JaggedStone | CC0 1.0 |
+| ambient/cave6.ogg | atmosbasement.mp3_.flac (from 7.5s) | [Dripping water loop](https://opengameart.org/content/dripping-water-loop) | qubodup | CC0 1.0 |
+| attack/crit1.ogg | hit01.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/crit2.ogg | hit12.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/knockback1.ogg | hit05.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/knockback2.ogg | hit08.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/nodamage1.ogg | hit_03.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| attack/nodamage2.ogg | hit_04.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| attack/strong1.ogg | hit03.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/strong2.ogg | hit06.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/strong3.ogg | hit07.mp3.flac | [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | CC0 1.0 |
+| attack/sweep1.ogg | tube-plastic-whoosh-01.wav | [Fantasy Sound Effects (Tinysized SFX)](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | Vehicle | CC0 1.0 |
+| attack/sweep2.ogg | tube-plastic-whoosh-02.wav | [Fantasy Sound Effects (Tinysized SFX)](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | Vehicle | CC0 1.0 |
+| attack/sweep3.ogg | tin-whistle-whoosh-01.wav | [Fantasy Sound Effects (Tinysized SFX)](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | Vehicle | CC0 1.0 |
+| attack/weak1.ogg | swish-3.wav | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | artisticdude | CC0 1.0 |
+| attack/weak2.ogg | swish-9.wav | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | artisticdude | CC0 1.0 |
+| block/chest_close1.ogg | doorClose_3.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/chest_close2.ogg | wood_slam_04.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/chest_open1.ogg | wooded_box_open.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| block/door_iron_close1.ogg | metal_close_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/door_iron_close2.ogg | metal_slam_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/door_iron_open1.ogg | metal_open_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/door_wood_close1.ogg | doorClose_1.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/door_wood_close2.ogg | doorClose_2.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/door_wood_close3.ogg | doorClose_4.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/door_wood_open1.ogg | doorOpen_1.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/door_wood_open2.ogg | doorOpen_2.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| block/trapdoor_close1.ogg | wood_close_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/trapdoor_close2.ogg | wood_close_02.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/trapdoor_open1.ogg | door_open_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| block/trapdoor_open2.ogg | wood_slam_02.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| dig/glass1.ogg | bfh1_glass_breaking_02.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | CC0 1.0 |
+| dig/glass2.ogg | bfh1_glass_breaking_05.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | CC0 1.0 |
+| dig/glass3.ogg | bfh1_glass_breaking_01.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | CC0 1.0 |
+| dig/grass1.ogg | granular rebuild: leaves01-02, Corsica gravel 09-12 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/grass2.ogg | granular rebuild: leaves01-02, Corsica gravel 09-12 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/grass3.ogg | granular rebuild: leaves01-02, Corsica gravel 09-12 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/grass4.ogg | granular rebuild: leaves01-02, Corsica gravel 09-12 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/gravel1.ogg | granular rebuild: Corsica gravel 01-18 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/gravel2.ogg | granular rebuild: Corsica gravel 01-18 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/gravel3.ogg | granular rebuild: Corsica gravel 01-18 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/gravel4.ogg | granular rebuild: Corsica gravel 01-18 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| dig/sand1.ogg | sand_footsteps_0.mp3 (from 0.17s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| dig/sand2.ogg | sand_footsteps_0.mp3 (from 1.41s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| dig/sand3.ogg | sand_footsteps_0.mp3 (from 4.41s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| dig/stone1.ogg | granular rebuild: Corsica gravel 01-08, bfh1_rock_breaking/falling, sfx100v2_stones_01-03 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | see packs | CC0 1.0 |
+| dig/stone2.ogg | granular rebuild: Corsica gravel 01-08, bfh1_rock_breaking/falling, sfx100v2_stones_01-03 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | see packs | CC0 1.0 |
+| dig/stone3.ogg | granular rebuild: Corsica gravel 01-08, bfh1_rock_breaking/falling, sfx100v2_stones_01-03 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | see packs | CC0 1.0 |
+| dig/stone4.ogg | granular rebuild: Corsica gravel 01-08, bfh1_rock_breaking/falling, sfx100v2_stones_01-03 | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | see packs | CC0 1.0 |
+| dig/wood1.ogg | granular rebuild: crack01-09, impactwood02/08/09, wood_breaking_01-02, wood_cracking_01-04 | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup); [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | see packs | CC0 1.0 |
+| dig/wood2.ogg | granular rebuild: crack01-09, impactwood02/08/09, wood_breaking_01-02, wood_cracking_01-04 | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup); [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | see packs | CC0 1.0 |
+| dig/wood3.ogg | granular rebuild: crack01-09, impactwood02/08/09, wood_breaking_01-02, wood_cracking_01-04 | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup); [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | see packs | CC0 1.0 |
+| dig/wood4.ogg | granular rebuild: crack01-09, impactwood02/08/09, wood_breaking_01-02, wood_cracking_01-04 | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup); [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | see packs | CC0 1.0 |
+| fire/fire1.ogg | fire-1.ogg | [Fire Crackling](https://opengameart.org/content/fire-crackling) | AntumDeluge | CC0 1.0 |
+| fire/fire2.ogg | fire-1.ogg (from 1.8s) | [Fire Crackling](https://opengameart.org/content/fire-crackling) | AntumDeluge | CC0 1.0 |
+| fire/fire3.ogg | fire.wav (from 5s) | [Fireplace Sound loop](https://opengameart.org/content/fireplace-sound-loop) | PagDev | CC0 1.0 |
+| item/bow_hit1.ogg | wood_hit_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| item/bow_hit2.ogg | wood_hit_03.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| item/bow_hit3.ogg | wood_hit_04.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | CC0 1.0 |
+| item/bow_shoot1.ogg | English Longbow Shoot.wav (from 0.08s) | [Medieval sound effects - Weapon Textures](https://opengameart.org/content/medieval-sound-effects-weapon-textures) | Ben Jaszczak & Brian Nelson (submitted by MedicineStorm) | CC0 1.0 |
+| item/bow_shoot2.ogg | English Longbow Shoot.wav (from 1.23s) | [Medieval sound effects - Weapon Textures](https://opengameart.org/content/medieval-sound-effects-weapon-textures) | Ben Jaszczak & Brian Nelson (submitted by MedicineStorm) | CC0 1.0 |
+| item/bow_shoot3.ogg | Scythian Recurve Shoot.wav (from 3.38s) | [Medieval sound effects - Weapon Textures](https://opengameart.org/content/medieval-sound-effects-weapon-textures) | Ben Jaszczak & Brian Nelson (submitted by MedicineStorm) | CC0 1.0 |
+| item/break1.ogg | crack05.mp3.flac | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) | qubodup | CC0 1.0 |
+| item/break2.ogg | crack01.mp3.flac | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) | qubodup | CC0 1.0 |
+| item/burp1.ogg | burp_01.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 1.0 |
+| item/burp2.ogg | burp.wav | [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | artisticdude | CC0 1.0 |
+| item/drink1.ogg | swallow-01.flac | [Liquid Bottle Drink Set](https://opengameart.org/content/liquid-bottle-drink-set) | qubodup | CC0 1.0 |
+| item/drink2.ogg | swallow-03.flac | [Liquid Bottle Drink Set](https://opengameart.org/content/liquid-bottle-drink-set) | qubodup | CC0 1.0 |
+| item/drink3.ogg | swallow-04.flac | [Liquid Bottle Drink Set](https://opengameart.org/content/liquid-bottle-drink-set) | qubodup | CC0 1.0 |
+| item/eat1.ogg | crunch.1.ogg (from 0.52s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/eat2.ogg | crunch.2.ogg (from 0.31s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/eat3.ogg | crunch.3.ogg (from 0.13s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/eat4.ogg | crunch.4.ogg (from 0.08s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/eat5.ogg | crunch.5.ogg (from 0.29s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/eat6.ogg | crunch.6.ogg (from 0.12s) | [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | CC0 1.0 |
+| item/pickup1.ogg | pop1.ogg | [Pop sounds](https://opengameart.org/content/pop-sounds) | cogitollc | CC0 1.0 |
+| item/pickup2.ogg | pop2.ogg | [Pop sounds](https://opengameart.org/content/pop-sounds) | cogitollc | CC0 1.0 |
+| item/pickup3.ogg | pop3.ogg | [Pop sounds](https://opengameart.org/content/pop-sounds) | cogitollc | CC0 1.0 |
+| liquid/bubble1.ogg | bubble_01.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | CC0 1.0 |
+| liquid/bubble2.ogg | bubble_02.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | CC0 1.0 |
+| liquid/bubble3.ogg | bubble_03.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | CC0 1.0 |
+| liquid/splash1.ogg | splash_01.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| liquid/splash2.ogg | splash_02.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| mob/scream1.ogg | scream_01.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 1.0 |
+| mob/scream2.ogg | scream_02.ogg | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 1.0 |
+| player/fall_big1.ogg | granular rebuild: hit02/hit15 + Corsica gravel grains | [37 hits/punches](https://opengameart.org/content/37-hitspunches) (qubodup); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| player/fall_big2.ogg | granular rebuild: hit02/hit15 + Corsica gravel grains | [37 hits/punches](https://opengameart.org/content/37-hitspunches) (qubodup); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| player/fall_small1.ogg | granular rebuild: hit23/hit30 + Corsica gravel grains | [37 hits/punches](https://opengameart.org/content/37-hitspunches) (qubodup); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| player/fall_small2.ogg | granular rebuild: hit23/hit30 + Corsica gravel grains | [37 hits/punches](https://opengameart.org/content/37-hitspunches) (qubodup); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup, recorded by Corsica_S) | see packs | CC0 1.0 |
+| random/explode1.ogg | Chunky Explosion.mp3 | [Chunky Explosion](https://opengameart.org/content/chunky-explosion) | Joth | CC0 1.0 |
+| random/explode2.ogg | explosion1_0.ogg | [Explosions](https://opengameart.org/content/explosions-4) | EZduzziteh | CC0 1.0 |
+| random/explode3.ogg | bang_06.ogg layered over nenadsimic muffled distant explosion.ogg | [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) + [Muffled Distant Explosion](https://opengameart.org/content/muffled-distant-explosion) | rubberduck + NenadSimic | CC0 1.0 |
+| random/explode4.ogg | bang_09.ogg layered over nenadsimic muffled distant explosion.ogg | [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) + [Muffled Distant Explosion](https://opengameart.org/content/muffled-distant-explosion) | rubberduck + NenadSimic | CC0 1.0 |
+| random/levelup1.ogg | bell_ding2.wav | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) | PWL | CC0 1.0 |
+| random/orb1.ogg | bell_ding1.wav | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) | PWL | CC0 1.0 |
+| step/cloth1.ogg | cloth1.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| step/cloth2.ogg | cloth2.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| step/cloth3.ogg | cloth3.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| step/cloth4.ogg | cloth4.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| step/grass1.ogg | Fantozzi-SandL1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/grass2.ogg | Fantozzi-SandL2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/grass3.ogg | Fantozzi-SandL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/grass4.ogg | Fantozzi-SandR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/grass5.ogg | Fantozzi-SandR2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/grass6.ogg | Fantozzi-SandR3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/gravel1.ogg | gravel.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | CC0 1.0 |
+| step/gravel2.ogg | Corsica_S-Walking_on_snow_covered_gravel_01.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) | qubodup (recorded by Corsica_S) | CC0 1.0 |
+| step/gravel3.ogg | Corsica_S-Walking_on_snow_covered_gravel_04.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) | qubodup (recorded by Corsica_S) | CC0 1.0 |
+| step/gravel4.ogg | Corsica_S-Walking_on_snow_covered_gravel_05.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) | qubodup (recorded by Corsica_S) | CC0 1.0 |
+| step/sand1.ogg | sand_footsteps_0.mp3 (from 0.80s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| step/sand2.ogg | sand_footsteps_0.mp3 (from 2.00s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| step/sand3.ogg | sand_footsteps_0.mp3 (from 3.22s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| step/sand4.ogg | sand_footsteps_0.mp3 (from 5.05s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | CC0 1.0 |
+| step/snow1.ogg | SnowWalk.ogg | [Walking on snow sound](https://opengameart.org/content/walking-on-snow-sound) | IgnasD | CC0 1.0 |
+| step/snow2.ogg | SnowWalk2.ogg | [Walking on snow sound](https://opengameart.org/content/walking-on-snow-sound) | IgnasD | CC0 1.0 |
+| step/snow3.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_03.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) | qubodup (recorded by Corsica_S) | CC0 1.0 |
+| step/snow4.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_07.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) | qubodup (recorded by Corsica_S) | CC0 1.0 |
+| step/stone1.ogg | Fantozzi-StoneL1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/stone2.ogg | Fantozzi-StoneL2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/stone3.ogg | Fantozzi-StoneL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/stone4.ogg | Fantozzi-StoneR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/stone5.ogg | Fantozzi-StoneR2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/stone6.ogg | Fantozzi-StoneR3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup (recorded by Fantozzi) | CC0 1.0 |
+| step/wood1.ogg | wood01.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | CC0 1.0 |
+| step/wood2.ogg | wood02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | CC0 1.0 |
+| step/wood3.ogg | wood03.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | CC0 1.0 |
+| step/wood4.ogg | sfx100v2_footstep_wood_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) | rubberduck | CC0 1.0 |
+| step/wood5.ogg | sfx100v2_footstep_wood_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) | rubberduck | CC0 1.0 |
+| step/wood6.ogg | sfx100v2_footstep_wood_04.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) | rubberduck | CC0 1.0 |
+| ui/click1.ogg | original, synthesised by tools/gen-ui-click.mjs | - | DEADLOCKED | same as the game |
+| ui/click2.ogg | original, synthesised by tools/gen-ui-click.mjs | - | DEADLOCKED | same as the game |
+| weapon/pistol1-3, rifle1-3, smg1-3, sniper1-3, shotgun1-3, launcher1-3, flame1-3 .ogg | original, synthesised by tools/gen-gunshots.mjs | - | DEADLOCKED | same as the game |
+| weapon/reload1.ogg | metalClick.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| weapon/reload2.ogg | metalLatch.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney (kenney.nl) | CC0 1.0 |
+| weather/rain_loop1.ogg | loop_rain.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | CC0 1.0 |
+| weather/thunder1.ogg | sfx100v2_thunder_01.ogg (from 0.6s) | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) | rubberduck | CC0 1.0 |
+| weather/thunder2.ogg | rain-thunder.ogg (from 21.2s) | [Rain + Long Thunder](https://opengameart.org/content/rain-long-thunder) | WuxiaScrub | CC0 1.0 |
+
+## Synthesized in code (no files)
+
+random/fizz, liquid/lavapop, liquid/lava and liquid/water are not recordings:
+they are generated at startup by src/world/FluidSounds.js (filtered noise,
+swept sines and envelopes written for this game). They are original works of
+this project; no third-party or Mojang audio was used or referenced as a file.
+
+## Block sound groups (1.20, Minecraft feel item 2)
+
+Every block belongs to a sound group (src/core/audio/BlockSounds.js) with four sounds: break,
+place, step and hit (the tick while mining). The vanilla-like groups stone, wood, gravel, grass,
+sand and glass keep their dig/ and step/ files above (glass steps on the stone steps, as vanilla);
+cloth and snow keep their step/ files. Everything else is new: public/sounds/block/<group>/
+{break,place,step,hit}<n>.ogg, made by `tools/gen-block-sounds.py --src <unpacked packs>` from
+CC0 packs already in the Sources table (every page lists CC0 as its only licence, rechecked
+2026-12-08).
+Processing: mono 44.1 kHz, 35 Hz high-pass, band shaping and resampling (pitch) per material,
+events cut at their onsets, layered, trimmed, faded, loudness-matched (active RMS: step and hit
+-17 dBFS, break and place -16) with a soft limiter under -1 dBFS, Ogg Vorbis quality 2.
+"+ original thump" means a short low knock synthesized by the script (a falling sine and a 3 ms
+noise click; original, no recording) is mixed under the recording. The anvil group plays the
+metal files (volume 0.3, as vanilla); fluids use liquid/splash. No Mojang / Minecraft audio was
+used or referenced.
+
+| File | Source file(s) | Pack | License |
+|---|---|---|---|
+| block/stone/place1.ogg | bfh1_rock_falling_01.ogg, sfx100v2_stones_01.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/stone/place2.ogg | bfh1_rock_falling_03.ogg, sfx100v2_stones_02.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/stone/place3.ogg | bfh1_rock_falling_05.ogg, sfx100v2_stones_03.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/stone/hit1.ogg | Fantozzi-StoneL1.flac, sfx100v2_stones_01.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/stone/hit2.ogg | Fantozzi-StoneL3.flac, sfx100v2_stones_02.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/stone/hit3.ogg | Fantozzi-StoneR2.flac, sfx100v2_stones_03.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/wood/place1.ogg | wood_hit_02.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/wood/place2.ogg | wood_hit_05.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/wood/place3.ogg | wood_hit_08.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/wood/hit1.ogg | sfx100v2_footstep_wood_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/wood/hit2.ogg | sfx100v2_footstep_wood_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/wood/hit3.ogg | sfx100v2_footstep_wood_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/gravel/place1.ogg | Corsica_S-Walking_on_snow_covered_gravel_04.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/gravel/place2.ogg | Corsica_S-Walking_on_snow_covered_gravel_08.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/gravel/place3.ogg | Corsica_S-Walking_on_snow_covered_gravel_12.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/gravel/hit1.ogg | Corsica_S-Walking_on_snow_covered_gravel_02.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/gravel/hit2.ogg | Corsica_S-Walking_on_snow_covered_gravel_07.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/gravel/hit3.ogg | Corsica_S-Walking_on_snow_covered_gravel_12.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/grass/place1.ogg | Fantozzi-SandL1.flac, leaves01.ogg + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/grass/place2.ogg | Fantozzi-SandL2.flac, leaves02.ogg + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/grass/place3.ogg | Fantozzi-SandL3.flac, leaves01.ogg + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/grass/hit1.ogg | Fantozzi-SandR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/grass/hit2.ogg | Fantozzi-SandR2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/grass/hit3.ogg | Fantozzi-SandR3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/sand/place1.ogg | sand_footsteps_0.mp3 (from 0.17s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/sand/place2.ogg | sand_footsteps_0.mp3 (from 1.41s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/sand/place3.ogg | sand_footsteps_0.mp3 (from 4.41s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/sand/hit1.ogg | sand_footsteps_0.mp3 (from 0.80s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/sand/hit2.ogg | sand_footsteps_0.mp3 (from 2.00s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/sand/hit3.ogg | sand_footsteps_0.mp3 (from 3.22s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/glass/place1.ogg | bfh1_glass_hit_01.ogg, Fantozzi-StoneL1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/glass/place2.ogg | bfh1_glass_hit_02.ogg, Fantozzi-StoneL2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/glass/place3.ogg | bfh1_glass_hit_01.ogg, Fantozzi-StoneL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/glass/hit1.ogg | sfx100v2_glass_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/glass/hit2.ogg | sfx100v2_glass_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/glass/hit3.ogg | sfx100v2_glass_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/cloth/break1.ogg | cloth1.ogg, clothBelt.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/break2.ogg | cloth2.ogg, clothBelt2.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/break3.ogg | cloth3.ogg, clothBelt.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/place1.ogg | cloth2.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/place2.ogg | cloth3.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/place3.ogg | cloth4.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/hit1.ogg | cloth3.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/hit2.ogg | cloth4.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/cloth/hit3.ogg | cloth1.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/snow/break1.ogg | Corsica_S-Walking_on_snow_covered_gravel_01.flac, Corsica_S-Walking_on_snow_covered_gravel_02.flac, Corsica_S-Walking_on_snow_covered_gravel_03.flac, Corsica_S-Walking_on_snow_covered_gravel_04.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/break2.ogg | Corsica_S-Walking_on_snow_covered_gravel_05.flac, Corsica_S-Walking_on_snow_covered_gravel_06.flac, Corsica_S-Walking_on_snow_covered_gravel_07.flac, Corsica_S-Walking_on_snow_covered_gravel_08.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/break3.ogg | Corsica_S-Walking_on_snow_covered_gravel_09.flac, Corsica_S-Walking_on_snow_covered_gravel_10.flac, Corsica_S-Walking_on_snow_covered_gravel_11.flac, Corsica_S-Walking_on_snow_covered_gravel_12.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/place1.ogg | Corsica_S-Walking_on_snow_covered_gravel_13.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/place2.ogg | Corsica_S-Walking_on_snow_covered_gravel_14.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/place3.ogg | Corsica_S-Walking_on_snow_covered_gravel_15.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/hit1.ogg | Corsica_S-Walking_on_snow_covered_gravel_16.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/hit2.ogg | Corsica_S-Walking_on_snow_covered_gravel_17.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/snow/hit3.ogg | Corsica_S-Walking_on_snow_covered_gravel_18.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/step1.ogg | Corsica_S-Walking_on_snow_covered_gravel_03.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/step2.ogg | Corsica_S-Walking_on_snow_covered_gravel_07.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/step3.ogg | Corsica_S-Walking_on_snow_covered_gravel_11.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/step4.ogg | Corsica_S-Walking_on_snow_covered_gravel_15.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/break1.ogg | Corsica_S-Walking_on_snow_covered_gravel_01.flac, Corsica_S-Walking_on_snow_covered_gravel_02.flac, Corsica_S-Walking_on_snow_covered_gravel_03.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/break2.ogg | Corsica_S-Walking_on_snow_covered_gravel_04.flac, Corsica_S-Walking_on_snow_covered_gravel_05.flac, Corsica_S-Walking_on_snow_covered_gravel_06.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/break3.ogg | Corsica_S-Walking_on_snow_covered_gravel_07.flac, Corsica_S-Walking_on_snow_covered_gravel_08.flac, Corsica_S-Walking_on_snow_covered_gravel_09.flac, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/place1.ogg | Corsica_S-Walking_on_snow_covered_gravel_10.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/place2.ogg | Corsica_S-Walking_on_snow_covered_gravel_11.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/place3.ogg | Corsica_S-Walking_on_snow_covered_gravel_12.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/hit1.ogg | Corsica_S-Walking_on_snow_covered_gravel_14.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/hit2.ogg | Corsica_S-Walking_on_snow_covered_gravel_15.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/dirt/hit3.ogg | Corsica_S-Walking_on_snow_covered_gravel_16.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/leaves/step1.ogg | leaves01.ogg, Fantozzi-SandL1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/step2.ogg | leaves02.ogg, Fantozzi-SandL2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/step3.ogg | leaves01.ogg, Fantozzi-SandL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/step4.ogg | leaves02.ogg, Fantozzi-SandR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/break1.ogg | leaves01.ogg, leaves02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/break2.ogg | leaves01.ogg, leaves02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/break3.ogg | leaves01.ogg, leaves02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/place1.ogg | leaves02.ogg, Fantozzi-SandL3.flac + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/place2.ogg | leaves01.ogg, Fantozzi-SandR1.flac + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/place3.ogg | leaves02.ogg, Fantozzi-SandR2.flac + original thump | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/hit1.ogg | leaves01.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/hit2.ogg | leaves02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/leaves/hit3.ogg | leaves01.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | CC0 1.0 |
+| block/metal/step1.ogg | footstep00.ogg, metal_sheet_01.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/metal/step2.ogg | footstep01.ogg, metal_sheet_02.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/metal/step3.ogg | footstep07.ogg, metal_sheet_03.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/metal/step4.ogg | footstep08.ogg, metal_sheet_04.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/metal/break1.ogg | metal_hit_01.ogg, bfh1_metal_hit_02.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/break2.ogg | metal_hit_03.ogg, bfh1_metal_hit_04.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/break3.ogg | metal_hit_04.ogg, bfh1_metal_hit_05.ogg | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/place1.ogg | metal_sheet_01.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/place2.ogg | metal_sheet_03.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/place3.ogg | metal_sheet_05.ogg + original thump | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/hit1.ogg | bfh1_metal_hit_01.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/hit2.ogg | bfh1_metal_hit_03.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/metal/hit3.ogg | bfh1_metal_hit_06.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/ice/step1.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_02.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/step2.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_06.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/step3.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_10.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/step4.ogg | Corsica_S-Walking_on_snow_covered_gravel_and_ice_14.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/break1.ogg | bfh1_glass_breaking_01.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_17.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/break2.ogg | bfh1_glass_breaking_03.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_18.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/break3.ogg | bfh1_glass_breaking_05.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_19.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/place1.ogg | bfh1_glass_hit_01.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_20.flac + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/place2.ogg | bfh1_glass_hit_02.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_21.flac + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/place3.ogg | bfh1_glass_hit_01.ogg, Corsica_S-Walking_on_snow_covered_gravel_and_ice_22.flac + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/ice/hit1.ogg | sfx100v2_glass_04.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/ice/hit2.ogg | sfx100v2_glass_05.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/ice/hit3.ogg | sfx100v2_glass_06.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/step1.ogg | sfx100v2_footstep_wet_01.ogg, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/step2.ogg | sfx100v2_footstep_wet_02.ogg, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/step3.ogg | sfx100v2_footstep_wet_03.ogg, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/step4.ogg | sfx100v2_footstep_wet_01.ogg, mud02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/break1.ogg | slime_03.ogg, mud02.ogg + original thump | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/break2.ogg | slime_09.ogg, mud02.ogg + original thump | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/break3.ogg | slime_13.ogg, mud02.ogg + original thump | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/place1.ogg | slime_05.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/place2.ogg | slime_11.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/place3.ogg | slime_15.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/mud/hit1.ogg | sfx100v2_footstep_wet_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/hit2.ogg | sfx100v2_footstep_wet_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/mud/hit3.ogg | sfx100v2_footstep_wet_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/bone/step1.ogg | sfx100v2_footstep_wood_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/bone/step2.ogg | sfx100v2_footstep_wood_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/bone/step3.ogg | sfx100v2_footstep_wood_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/bone/step4.ogg | sfx100v2_footstep_wood_04.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/bone/break1.ogg | wood_cracking_01.ogg, crack01.mp3.flac | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/break2.ogg | wood_cracking_02.ogg, crack03.mp3.flac | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/break3.ogg | wood_cracking_03.ogg, crack05.mp3.flac | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/place1.ogg | impactwood03.mp3.flac + original thump | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/place2.ogg | impactwood09.mp3.flac + original thump | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/place3.ogg | impactwood15.mp3.flac + original thump | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/hit1.ogg | impactwood06.mp3.flac | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/hit2.ogg | impactwood12.mp3.flac | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/bone/hit3.ogg | impactwood21.mp3.flac | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) (qubodup) | CC0 1.0 |
+| block/flesh/step1.ogg | slime_01.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/step2.ogg | slime_04.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/step3.ogg | slime_07.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/step4.ogg | slime_10.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/break1.ogg | slime_02.ogg, slime_06.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/break2.ogg | slime_08.ogg, slime_12.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/break3.ogg | slime_14.ogg, slime_16.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/place1.ogg | slime_03.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/place2.ogg | slime_09.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/place3.ogg | slime_15.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/hit1.ogg | slime_05.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/hit2.ogg | slime_11.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/flesh/hit3.ogg | slime_13.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/step1.ogg | Corsica_S-Walking_on_snow_covered_gravel_05.flac, slime_07.ogg | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/step2.ogg | Corsica_S-Walking_on_snow_covered_gravel_08.flac, slime_10.ogg | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/step3.ogg | Corsica_S-Walking_on_snow_covered_gravel_11.flac, slime_13.ogg | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/step4.ogg | Corsica_S-Walking_on_snow_covered_gravel_14.flac, slime_16.ogg | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/break1.ogg | slime_01.ogg, slime_02.ogg, slime_03.ogg, Corsica_S-Walking_on_snow_covered_gravel_01.flac, Corsica_S-Walking_on_snow_covered_gravel_02.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/break2.ogg | slime_05.ogg, slime_06.ogg, slime_07.ogg, Corsica_S-Walking_on_snow_covered_gravel_05.flac, Corsica_S-Walking_on_snow_covered_gravel_06.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/break3.ogg | slime_09.ogg, slime_10.ogg, slime_11.ogg, Corsica_S-Walking_on_snow_covered_gravel_09.flac, Corsica_S-Walking_on_snow_covered_gravel_10.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/place1.ogg | slime_04.ogg, Corsica_S-Walking_on_snow_covered_gravel_08.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/place2.ogg | slime_10.ogg, Corsica_S-Walking_on_snow_covered_gravel_09.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/place3.ogg | slime_14.ogg, Corsica_S-Walking_on_snow_covered_gravel_10.flac + original thump | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/biomass/hit1.ogg | Corsica_S-Walking_on_snow_covered_gravel_11.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/biomass/hit2.ogg | Corsica_S-Walking_on_snow_covered_gravel_12.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/biomass/hit3.ogg | Corsica_S-Walking_on_snow_covered_gravel_13.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/step1.ogg | Fantozzi-StoneL2.flac, Corsica_S-Walking_on_snow_covered_gravel_01.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/step2.ogg | Fantozzi-StoneL3.flac, Corsica_S-Walking_on_snow_covered_gravel_05.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/step3.ogg | Fantozzi-StoneR1.flac, Corsica_S-Walking_on_snow_covered_gravel_09.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/step4.ogg | Fantozzi-StoneR2.flac, Corsica_S-Walking_on_snow_covered_gravel_13.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/break1.ogg | bfh1_rock_breaking_01.ogg, bfh1_rock_breaking_02.ogg, bfh1_rock_breaking_03.ogg, Corsica_S-Walking_on_snow_covered_gravel_01.flac, Corsica_S-Walking_on_snow_covered_gravel_02.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/break2.ogg | bfh1_rock_breaking_01.ogg, bfh1_rock_breaking_02.ogg, bfh1_rock_breaking_03.ogg, Corsica_S-Walking_on_snow_covered_gravel_02.flac, Corsica_S-Walking_on_snow_covered_gravel_03.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/break3.ogg | bfh1_rock_breaking_01.ogg, bfh1_rock_breaking_02.ogg, bfh1_rock_breaking_03.ogg, Corsica_S-Walking_on_snow_covered_gravel_03.flac, Corsica_S-Walking_on_snow_covered_gravel_04.flac | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck); [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/place1.ogg | bfh1_rock_falling_02.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hellrock/place2.ogg | bfh1_rock_falling_04.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hellrock/place3.ogg | bfh1_rock_falling_07.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hellrock/hit1.ogg | Corsica_S-Walking_on_snow_covered_gravel_06.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/hit2.ogg | Corsica_S-Walking_on_snow_covered_gravel_10.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hellrock/hit3.ogg | Corsica_S-Walking_on_snow_covered_gravel_14.flac | [42 Snow and Gravel Footsteps](https://opengameart.org/content/42-snow-and-gravel-footsteps) (qubodup (recorded by Corsica_S)) | CC0 1.0 |
+| block/hell_brick/step1.ogg | Fantozzi-StoneL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/hell_brick/step2.ogg | Fantozzi-StoneR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/hell_brick/step3.ogg | Fantozzi-StoneR2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/hell_brick/step4.ogg | Fantozzi-StoneR3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/hell_brick/break1.ogg | bfh1_rock_breaking_01.ogg, bfh1_rock_hit_01.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/break2.ogg | bfh1_rock_breaking_02.ogg, bfh1_rock_hit_01.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/break3.ogg | bfh1_rock_breaking_03.ogg, bfh1_rock_hit_01.ogg | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/place1.ogg | bfh1_rock_hit_01.ogg, sfx100v2_stones_01.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/place2.ogg | bfh1_rock_hit_01.ogg, sfx100v2_stones_02.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/place3.ogg | bfh1_rock_hit_01.ogg, sfx100v2_stones_03.ogg + original thump | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_brick/hit1.ogg | sfx100v2_stones_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/hell_brick/hit2.ogg | sfx100v2_stones_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/hell_brick/hit3.ogg | sfx100v2_stones_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/basalt/step1.ogg | Fantozzi-StoneL1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/step2.ogg | Fantozzi-StoneL2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/step3.ogg | Fantozzi-StoneL3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/step4.ogg | Fantozzi-StoneR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/break1.ogg | bfh1_rock_breaking_01.ogg, sfx100v2_stones_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/break2.ogg | bfh1_rock_breaking_02.ogg, sfx100v2_stones_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/break3.ogg | bfh1_rock_breaking_03.ogg, sfx100v2_stones_03.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/place1.ogg | bfh1_rock_falling_03.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/place2.ogg | bfh1_rock_falling_06.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/place3.ogg | bfh1_rock_falling_09.ogg + original thump | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/basalt/hit1.ogg | Fantozzi-StoneR1.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/hit2.ogg | Fantozzi-StoneR2.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/basalt/hit3.ogg | Fantozzi-StoneR3.flac | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)) | CC0 1.0 |
+| block/soul/step1.ogg | sand_footsteps_0.mp3 (from 0.17s), sfx100v2_air_01.ogg | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/step2.ogg | sand_footsteps_0.mp3 (from 1.41s), sfx100v2_air_02.ogg | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/step3.ogg | sand_footsteps_0.mp3 (from 4.41s), sfx100v2_air_03.ogg | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/step4.ogg | sand_footsteps_0.mp3 (from 0.80s), sfx100v2_air_01.ogg | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/break1.ogg | sand_footsteps_0.mp3 (from 2.00s), sfx100v2_air_02.ogg + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/break2.ogg | sand_footsteps_0.mp3 (from 3.22s), sfx100v2_air_03.ogg + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/break3.ogg | sand_footsteps_0.mp3 (from 5.05s), sfx100v2_air_01.ogg + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/soul/place1.ogg | sand_footsteps_0.mp3 (from 4.41s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/soul/place2.ogg | sand_footsteps_0.mp3 (from 0.80s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/soul/place3.ogg | sand_footsteps_0.mp3 (from 2.00s) + original thump | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/soul/hit1.ogg | sand_footsteps_0.mp3 (from 3.22s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/soul/hit2.ogg | sand_footsteps_0.mp3 (from 5.05s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/soul/hit3.ogg | sand_footsteps_0.mp3 (from 6.20s) | [Water Splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) (Peludo) | CC0 1.0 |
+| block/hell_wart/step1.ogg | Fantozzi-SandL1.flac, slime_02.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/step2.ogg | Fantozzi-SandL2.flac, slime_06.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/step3.ogg | Fantozzi-SandL3.flac, slime_10.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/step4.ogg | Fantozzi-SandR1.flac, slime_14.ogg | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) (qubodup (recorded by Fantozzi)); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/break1.ogg | slime_01.ogg, leaves01.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/break2.ogg | slime_07.ogg, leaves02.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/break3.ogg | slime_11.ogg, leaves01.ogg | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds); [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/place1.ogg | slime_04.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/place2.ogg | slime_08.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/place3.ogg | slime_12.ogg + original thump | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/hit1.ogg | slime_03.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/hit2.ogg | slime_07.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/hell_wart/hit3.ogg | slime_15.ogg | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_metal/step1.ogg | footstep02.ogg, sfx100v2_metal_01.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/step2.ogg | footstep03.ogg, sfx100v2_metal_02.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/step3.ogg | footstep07.ogg, sfx100v2_metal_03.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/step4.ogg | footstep00.ogg, sfx100v2_metal_04.ogg | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/break1.ogg | sfx100v2_metal_02.ogg, sfx100v2_switch_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/break2.ogg | sfx100v2_metal_04.ogg, sfx100v2_switch_02.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/break3.ogg | sfx100v2_metal_06.ogg, sfx100v2_switch_01.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/place1.ogg | metalClick.ogg, sfx100v2_metal_01.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/place2.ogg | metalLatch.ogg, sfx100v2_metal_03.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/place3.ogg | metalClick.ogg, sfx100v2_metal_05.ogg + original thump | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/hit1.ogg | sfx100v2_metal_04.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/hit2.ogg | sfx100v2_metal_05.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_metal/hit3.ogg | sfx100v2_metal_06.ogg | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_tile/step1.ogg | footstep07.ogg, dishes_01.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/lab_tile/step2.ogg | footstep08.ogg, dishes_02.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/lab_tile/step3.ogg | footstep00.ogg, dishes_03.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/lab_tile/step4.ogg | footstep01.ogg, dishes_04.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney (kenney.nl)) | CC0 1.0 |
+| block/lab_tile/break1.ogg | dishes_01.ogg, sfx100v2_stones_01.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_tile/break2.ogg | dishes_02.ogg, sfx100v2_stones_02.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_tile/break3.ogg | dishes_03.ogg, sfx100v2_stones_03.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | CC0 1.0 |
+| block/lab_tile/place1.ogg | dishes_02.ogg, bfh1_rock_hit_01.ogg + original thump | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_tile/place2.ogg | dishes_03.ogg, bfh1_rock_hit_01.ogg + original thump | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_tile/place3.ogg | dishes_04.ogg, bfh1_rock_hit_01.ogg + original thump | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck); [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_tile/hit1.ogg | dishes_04.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_tile/hit2.ogg | dishes_03.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck) | CC0 1.0 |
+| block/lab_tile/hit3.ogg | dishes_02.ogg | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) (rubberduck) | CC0 1.0 |
+
+## Creature voices (1.20, Minecraft feel item 1)
+
+One Ogg sprite per creature sound set (every idle call, hurt, death, alert and extra of that creature, cut
+apart at runtime by src/core/audio/CreatureSounds.js from the generated clip tables). Built by
+`tools/gen-creature-sounds.py` from the recipes in `tools/creature-sounds/*.json` (the recipe "sources" keep
+the page, author and licence of every recording; `tools/creature-sounds/fetch-freesound.py` downloads a
+source only when its freesound page shows CC0 1.0). Real animals are real CC0 recordings, cut, gated and
+filtered; the dinosaurs are designed from slowed and layered CC0 animal recordings plus synthesis; the
+parasites, bosses and Hell creatures are original synthesis (the throat model of tools/gen-voice-sounds.py).
+Mono, 22.05 kHz (32 kHz for high birdsong), Vorbis q1-2, active RMS -15 dBFS. No Mojang sounds.
+
+| File | Made from | License |
+|---|---|---|
+| mob/farm/pig.ogg | [Pig - Grunt 1 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233169/) (JarredGibb); [Pig - Grunt 2 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233170/) (JarredGibb); [Pig - Grunt 3 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233171/) (JarredGibb); [Pig - Grunt and Squeal 3 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233176/) (JarredGibb); [Pig in slop squealing](https://freesound.org/people/mrmunk/sounds/344972/) (mrmunk); [Pig - Scream 2 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233152/) (JarredGibb) | CC0 1.0 |
+| mob/farm/cow.ogg | [Cow - Moo 3 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233128/) (JarredGibb); [Cow - Moo 2 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233129/) (JarredGibb); [Cow - Moo 6 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233133/) (JarredGibb); [Cow - Moo 4 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233127/) (JarredGibb); [Cow - Moo 1 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233130/) (JarredGibb) | CC0 1.0 |
+| mob/farm/sheep.ogg | [Sheep bleating](https://freesound.org/people/zachrau/sounds/362283/) (zachrau); [garden shears 01](https://freesound.org/people/_sinny_/sounds/822426/) (_sinny_) | CC0 1.0 |
+| mob/farm/chicken.ogg | [Chicken clucking](https://freesound.org/people/Breviceps/sounds/456803/) (Breviceps); [Chicken Single Alarm Call](https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/) (Rudmer_Rotteveel); [mouth pop6.wav](https://freesound.org/people/Reitanna/sounds/323742/) (Reitanna) | CC0 1.0 |
+| mob/outbreak/runner.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/crawler.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/screamer.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/bloater.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/spitter.ogg | original synthesis (burst, throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/tank.ogg | original synthesis (throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/rotter.ogg | original synthesis (burst, throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/ripper.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/tick.ogg | original synthesis (burst, silence, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/hollow.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/lurker.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/mutant_giant.ogg | original synthesis (throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/frostbite.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/plague_heart.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/sergeant.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/shackled.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/matron.ogg | original synthesis (burst, throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/conjoined.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/cinder_husk.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/ember_wraith.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/wailer.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/magma_lump.ogg | original synthesis (burst, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/charred_knight.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/blight_hog.ogg | original synthesis (throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/shrieker.ogg | original synthesis (throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/molten_brute.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/ash_crawler.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/pyre_bloat.ogg | original synthesis (burst, throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/fog_stalker.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/outbreak/pyre_shepherd.ogg | original synthesis (burst, throat, tone, tools/gen-creature-sounds.py) | original |
+| mob/core/risen.ogg | original synthesis (burst, throat, tools/gen-creature-sounds.py) | original |
+| mob/dino/tyrannosaurus.ogg | [Elephant sound](https://freesound.org/people/ikbenraar/sounds/819668/) (ikbenraar); [Lion.wav](https://freesound.org/people/GJ55GB/sounds/488348/) (GJ55GB); [Lion roaring.mp3](https://freesound.org/people/Bidone/sounds/69572/) (Bidone); [Tiger Roar](https://freesound.org/people/lauramellis/sounds/263115/) (lauramellis); [Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/) (D.jones) + original synthesis (burst, throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/ceratosaurus.ogg | [Dromedaries mooing](https://freesound.org/people/schots/sounds/693564/) (schots); [Alligator Growls 02.wav](https://freesound.org/people/D.jones/sounds/527844/) (D.jones); [S035_Camels_Mono.wav](https://freesound.org/people/P%C3%B3l/sounds/385912/) (Pól); [Crocodile scream (Amazonian Rainforest)](https://freesound.org/people/felix.blume/sounds/403373/) (felix.blume) + original synthesis (burst, throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/spinosaurus.ogg | [Sea Lion screaming in Caleta Portales (Chile)](https://freesound.org/people/felix.blume/sounds/499564/) (felix.blume); [Alligator Growls 02.wav](https://freesound.org/people/D.jones/sounds/527844/) (D.jones); [Lion roaring.mp3](https://freesound.org/people/Bidone/sounds/69572/) (Bidone); [Sea lions screaming on a rock in the Pacific Ocean (Chile)](https://freesound.org/people/felix.blume/sounds/146750/) (felix.blume); [Lobo Marino Grunendo - Growling Sea Lion](https://freesound.org/people/Diim_1/sounds/849186/) (Diim_1); [Crocodile scream (Amazonian Rainforest)](https://freesound.org/people/felix.blume/sounds/403373/) (felix.blume) + original synthesis (burst, throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/hatzegopteryx.ogg | [Heron](https://freesound.org/people/Aenimamusica/sounds/834209/) (Aenimamusica) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/quetzalcoatlus.ogg | [Crane bird calling.wav](https://freesound.org/people/joakgust/sounds/548491/) (joakgust); [Sand Hill Cranes.wav](https://freesound.org/people/EELLC/sounds/263615/) (EELLC) | CC0 1.0 |
+| mob/dino/allosaurus.ogg | [Lion.wav](https://freesound.org/people/GJ55GB/sounds/488348/) (GJ55GB); [Angry tiger.wav](https://freesound.org/people/schots/sounds/439280/) (schots); [lion_growls.wav](https://freesound.org/people/stratcat322/sounds/270383/) (stratcat322); [Lion roaring.mp3](https://freesound.org/people/Bidone/sounds/69572/) (Bidone) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/carnotaurus.ogg | [Sea lions screaming on a rock in the Pacific Ocean (Chile)](https://freesound.org/people/felix.blume/sounds/146750/) (felix.blume); [S035_Camels_Mono.wav](https://freesound.org/people/P%C3%B3l/sounds/385912/) (Pól); [Sea Lion screaming in Caleta Portales (Chile)](https://freesound.org/people/felix.blume/sounds/499564/) (felix.blume); [Lobo Marino Grunendo - Growling Sea Lion](https://freesound.org/people/Diim_1/sounds/849186/) (Diim_1) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/utahraptor.ogg | [Ratites - Greater Rhea, Medium Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/861145/) (TheKingOfGeeks360); [Crocodile scream (Amazonian Rainforest)](https://freesound.org/people/felix.blume/sounds/403373/) (felix.blume); [goose honk](https://freesound.org/people/jahjahjahjah/sounds/805297/) (jahjahjahjah) + original synthesis (burst, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/triceratops.ogg | [Elephant sound](https://freesound.org/people/ikbenraar/sounds/819668/) (ikbenraar); [horse snort.wav](https://freesound.org/people/bruno.auzet/sounds/538697/) (bruno.auzet) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/stegosaurus.ogg | [S035_Camels_Mono.wav](https://freesound.org/people/P%C3%B3l/sounds/385912/) (Pól); [Dromedaries mooing](https://freesound.org/people/schots/sounds/693564/) (schots); [horse snort.wav](https://freesound.org/people/bruno.auzet/sounds/538697/) (bruno.auzet) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/ankylosaurus.ogg | [200427 Canada Goose honks single fly by, roof TORONTO 11am.wav](https://freesound.org/people/TRP/sounds/567035/) (TRP); [Ratites - Emu; Rumble, Take 2](https://freesound.org/people/TheKingOfGeeks360/sounds/861137/) (TheKingOfGeeks360); [goose honk](https://freesound.org/people/jahjahjahjah/sounds/805297/) (jahjahjahjah); [horse snort.wav](https://freesound.org/people/bruno.auzet/sounds/538697/) (bruno.auzet) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/pachycephalosaurus.ogg | [Ratites - Cassowary; Grunts](https://freesound.org/people/TheKingOfGeeks360/sounds/867853/) (TheKingOfGeeks360); [Ratites - Emu; Rumble, Take 2](https://freesound.org/people/TheKingOfGeeks360/sounds/861137/) (TheKingOfGeeks360); [Ratites - Ostrich; Snort, Close Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/867550/) (TheKingOfGeeks360) | CC0 1.0 |
+| mob/dino/baryonyx.ogg | [Green frog, croaking.wav](https://freesound.org/people/SpliceSound/sounds/188195/) (SpliceSound); [Alligator Growls 02.wav](https://freesound.org/people/D.jones/sounds/527844/) (D.jones); [Crocodile scream (Amazonian Rainforest)](https://freesound.org/people/felix.blume/sounds/403373/) (felix.blume) + original synthesis (burst, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/dilophosaurus.ogg | [Ratites - Greater Rhea, Medium Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/861145/) (TheKingOfGeeks360); [CaneToad2.wav](https://freesound.org/people/bhobby/sounds/412096/) (bhobby); [Toads screaming at night in a moat behind a castle in Belgium](https://freesound.org/people/felix.blume/sounds/260205/) (felix.blume) + original synthesis (burst, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/parasaurolophus.ogg | [Sand Hill Cranes.wav](https://freesound.org/people/EELLC/sounds/263615/) (EELLC); [Crane bird calling.wav](https://freesound.org/people/joakgust/sounds/548491/) (joakgust) + original synthesis (throat, tone, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/therizinosaurus.ogg | [Ratites - Emu; Rumble, Take 2](https://freesound.org/people/TheKingOfGeeks360/sounds/861137/) (TheKingOfGeeks360); [Elephant sound](https://freesound.org/people/ikbenraar/sounds/819668/) (ikbenraar); [Ratites - Ostrich; Snort, Close Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/867550/) (TheKingOfGeeks360) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/brachiosaurus.ogg | [Elephant sound](https://freesound.org/people/ikbenraar/sounds/819668/) (ikbenraar); [Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/) (D.jones) + original synthesis (throat, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/dino/compsognathus.ogg | [Crocodile scream (Amazonian Rainforest)](https://freesound.org/people/felix.blume/sounds/403373/) (felix.blume); [goose honk](https://freesound.org/people/jahjahjahjah/sounds/805297/) (jahjahjahjah) | CC0 1.0 |
+| mob/dino/microraptor.ogg | [Cranes - East African Crowned Crane; Duet, Closed- and Open-billed Calls, Other Birds in Background, Close Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/879959/) (TheKingOfGeeks360) | CC0 1.0 |
+| mob/dino/hive_mite.ogg | [Cicadas ](https://freesound.org/people/dethrok/sounds/272169/) (dethrok); [Gel Squelches.wav](https://freesound.org/people/mincedbeats/sounds/593990/) (mincedbeats); [squelching.mp3](https://freesound.org/people/tiddles451/sounds/547446/) (tiddles451) | CC0 1.0 |
+| mob/wild/deer.ogg | [Deer Meewing 01.wav](https://freesound.org/people/msantoro11/sounds/351113/) (msantoro11) | CC0 1.0 |
+| mob/wild/boar.ogg | [Wild boars](https://freesound.org/people/felix.blume/sounds/612995/) (felix.blume) | CC0 1.0 |
+| mob/wild/snow_leopard.ogg | [Lion lament](https://freesound.org/people/roman_cgr/sounds/223978/) (roman_cgr); [Wild Cats - Siberian Lynx, Huff](https://freesound.org/people/TheKingOfGeeks360/sounds/844316/) (TheKingOfGeeks360) | CC0 1.0 |
+| mob/wild/raccoon.ogg | [racoon gecker.wav](https://freesound.org/people/h_sylvan/sounds/637445/) (h_sylvan); [120827 Raccoon, bark, screech, yelp, squeal, backyard, Toronto.wav](https://freesound.org/people/TRP/sounds/616622/) (TRP) | CC0 1.0 |
+| mob/wild/skunk.ogg | [river otter or weasel 2006-09-17.mp3](https://freesound.org/people/stackpool/sounds/23142/) (stackpool) | CC0 1.0 |
+| mob/wild/squirrel.ogg | [Red_Squirrel_chatter.wav](https://freesound.org/people/philberts/sounds/111393/) (philberts); [Rodents - Eastern Gray Squirrel; Chatter, Close Perspective](https://freesound.org/people/TheKingOfGeeks360/sounds/852386/) (TheKingOfGeeks360) | CC0 1.0 |
+| mob/wild/hedgehog.ogg | [Various hedgehog sounds](https://freesound.org/people/fthgurdy/sounds/528187/) (fthgurdy); [Angry hedgehog huffing snorting 2](https://freesound.org/people/fthgurdy/sounds/528178/) (fthgurdy) | CC0 1.0 |
+| mob/wild/seal.ogg | [Aquarium - Seal Vocalizations](https://freesound.org/people/RavenWolfProds/sounds/503682/) (RavenWolfProds) | CC0 1.0 |
+| mob/wild/orca.ogg | [Dolphin screaming underwater in Caribbean Sea (Mexico)](https://freesound.org/people/felix.blume/sounds/161691/) (felix.blume); [ORCA.wav](https://freesound.org/people/mikewest/sounds/198937/) (mikewest) | CC0 1.0 |
+| mob/wild/lobster.ogg | [200612 Lobsters, breathing, clicking, watery, almost electrical 5pm.flac](https://freesound.org/people/TRP/sounds/567727/) (TRP); [Lobster Breathing](https://freesound.org/people/baryy/sounds/486749/) (baryy); [Step on a slug (Splat!) 2](https://freesound.org/people/Breviceps/sounds/447930/) (Breviceps); [Step on a slug (Splat!) 1](https://freesound.org/people/Breviceps/sounds/447929/) (Breviceps) | CC0 1.0 |
+| mob/wild/snake.ogg | [snarling Snake](https://freesound.org/people/florianreichelt/sounds/423454/) (florianreichelt) | CC0 1.0 |
+| mob/wild/lizard.ogg | [ThằngLằng.wav](https://freesound.org/people/SieuAmThanh/sounds/400573/) (SieuAmThanh) | CC0 1.0 |
+| mob/wild/snail.ogg | [squelching.mp3](https://freesound.org/people/tiddles451/sounds/547446/) (tiddles451); [Step on a slug (Splat!) 2](https://freesound.org/people/Breviceps/sounds/447930/) (Breviceps) | CC0 1.0 |
+| mob/wild/fish.ogg | [Fish Splashing Release 1.wav](https://freesound.org/people/paulprit/sounds/507094/) (paulprit); [FishFlappingTail.wav](https://freesound.org/people/ramattahatta/sounds/649003/) (ramattahatta) | CC0 1.0 |
+| mob/wild/insect.ogg | [Insect Superfast Wing Flap](https://freesound.org/people/kalhan/sounds/482733/) (kalhan) | CC0 1.0 |
+| mob/wild/eagle.ogg | [red-tailed-hawk.wav](https://freesound.org/people/1888software/sounds/575524/) (1888software) | CC0 1.0 |
+| mob/wild/crow.ogg | [crow.wav](https://freesound.org/people/nigelcoop/sounds/75162/) (nigelcoop); [Hooded Crow: Cawing](https://freesound.org/people/Mish7913/sounds/741366/) (Mish7913); [Crow Caw](https://freesound.org/people/qubodup/sounds/813115/) (qubodup) | CC0 1.0 |
+| mob/wild/blue_jay.ogg | [210913 Blue Jay, calls many, close, urban backyard, TORONTO 9am.wav](https://freesound.org/people/TRP/sounds/616988/) (TRP) | CC0 1.0 |
+| mob/wild/owl.ogg | [Owl Hoot](https://freesound.org/people/Breviceps/sounds/465697/) (Breviceps) | CC0 1.0 |
+| mob/wild/songbird.ogg | [House Finch extended songs 77mel A 190404.flac](https://freesound.org/people/TRP/sounds/574281/) (TRP) | CC0 1.0 |
+| mob/wild/turkey.ogg | [Turkey - Gobble - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233123/) (JarredGibb); [Turkey - Gobble 5 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233120/) (JarredGibb); [Turkey - Gobble 6 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233121/) (JarredGibb); [Turkey - Gobble 2 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233124/) (JarredGibb); [Turkey - Gobble 3 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233125/) (JarredGibb); [mouth pop6.wav](https://freesound.org/people/Reitanna/sounds/323742/) (Reitanna) | CC0 1.0 |
+| mob/wild/duck.ogg | [Duck_quack_2_Sweden.wav](https://freesound.org/people/calodas/sounds/188375/) (calodas); [mouth pop6.wav](https://freesound.org/people/Reitanna/sounds/323742/) (Reitanna) | CC0 1.0 |
+| mob/wild/dog.ogg | [Frustrated Canine Barking](https://freesound.org/people/qubodup/sounds/826927/) (qubodup); [Short Dog Bark](https://freesound.org/people/qubodup/sounds/827323/) (qubodup); [Dog Long Greeting Yelp](https://freesound.org/people/qubodup/sounds/827539/) (qubodup); [Dog Angry Snarling](https://freesound.org/people/DaniloSFX/sounds/672732/) (DaniloSFX) | CC0 1.0 |
+| mob/wild/wolf.ogg | [Cooper Creek 20160313_014852 solitary wolf howl very clear.wav](https://freesound.org/people/betchkal/sounds/500646/) (betchkal); [Husky dog barking and "talking"](https://freesound.org/people/exe2be/sounds/535458/) (exe2be); [Dog snarl.mp3](https://freesound.org/people/strongbot/sounds/341090/) (strongbot) + original synthesis (silence, tools/gen-creature-sounds.py) | CC0 1.0 + original |
+| mob/wild/bear.ogg | [Bear Angry Growl](https://freesound.org/people/celldroid/sounds/763026/) (celldroid); [Lion lament](https://freesound.org/people/roman_cgr/sounds/223978/) (roman_cgr) | CC0 1.0 |
+| mob/wild/bison.ogg | [Bison bellowing - Yellowstone National Park](https://freesound.org/people/Nivatius/sounds/519594/) (Nivatius); [Bison](https://freesound.org/people/timpet55/sounds/873888/) (timpet55) | CC0 1.0 |
