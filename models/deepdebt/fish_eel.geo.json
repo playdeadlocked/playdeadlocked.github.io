@@ -1,0 +1,131 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.deepdebt_fish_eel",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.13,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0,
+      2,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        1,
+        -6.5
+       ],
+       "size": [
+        2,
+        2,
+        13
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.75,
+        1.25,
+        -11.5
+       ],
+       "size": [
+        1.5,
+        1.5,
+        5
+       ],
+       "uv": [
+        31,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.25,
+        3,
+        -3.25
+       ],
+       "size": [
+        0.5,
+        1,
+        5.85
+       ],
+       "uv": [
+        44,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.25,
+        0.25,
+        0
+       ],
+       "size": [
+        0.5,
+        0.75,
+        3.9
+       ],
+       "uv": [
+        31,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail",
+     "parent": "body",
+     "pivot": [
+      0,
+      2,
+      6.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.25,
+        0.5,
+        6.5
+       ],
+       "size": [
+        0.5,
+        3,
+        2
+       ],
+       "uv": [
+        57,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
