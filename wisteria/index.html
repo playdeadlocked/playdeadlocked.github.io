@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisteria</title>
+<meta name="description" content="Chat with the Wisteria Discord server from your browser.">
+<link rel="preconnect" href="https://e.widgetbot.io">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    background: #1d1729; color: #efe9f8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { margin: 0; font-size: 2rem; font-weight: 600; color: #c9b0f0; }
+  /* 800 x 600, shrinking to fit phones. */
+  #chat { background: #36393f; display: block; border: 0; border-radius: 8px; width: min(800px, 100%); height: min(600px, 80vh); }
+  button {
+    padding: 10px 18px; border: 0; border-radius: 8px; cursor: pointer;
+    background: #c9b0f0; color: #1d1729; font: inherit; font-weight: 600;
+  }
+  button:hover { background: #dccbf7; }
+  button:focus-visible { outline: 3px solid #efe9f8; outline-offset: 3px; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  #note { margin: 0; text-align: center; }
+  #note:empty { display: none; }
+</style>
+</head>
+<body>
+  <h1>Wisteria</h1>
+  <!-- A plain iframe, not WidgetBot's embed script: web proxies rewrite iframes in the HTML,
+       but often miss ones a script builds inside a shadow DOM. -->
+  <iframe
+    id="chat"
+    title="Wisteria Discord chat"
+    src="https://e.widgetbot.io/channels/1585757339733205064/1585757340970516603"
+    allow="clipboard-write; fullscreen"
+  ></iframe>
+  <p id="note" role="status"></p>
+  <div class="buttons">
+    <button id="reload" type="button">Reload chat</button>
+    <button id="blank" type="button">Open in about:blank</button>
+  </div>
+  <noscript>Turn on JavaScript to load the chat.</noscript>
+  <script>
+    var note = document.getElementById('note');
+    var WAIT = 20000; // slow proxies need a while
+    var timer;
+
+    // Clone the frame rather than retyping its address, so a proxied address stays proxied.
+    function copyFrame() { return document.getElementById('chat').cloneNode(false); }
+
+    function watch(frame, retriesLeft) {
+      clearTimeout(timer);
+      note.textContent = 'Loading chat...';
+      frame.addEventListener('load', function () {
+        if (!frame.isConnected) return;
+        clearTimeout(timer);
+        note.textContent = '';
+      }, { once: true });
+      timer = setTimeout(function () {
+        if (retriesLeft > 0) reload(retriesLeft - 1);
+        else note.textContent = 'The chat is not loading. Try Reload chat, or a different proxy if you are using one.';
+      }, WAIT);
+    }
+
+    function reload(retriesLeft) {
+      var fresh = copyFrame();
+      document.getElementById('chat').replaceWith(fresh);
+      watch(fresh, retriesLeft);
+    }
+
+    watch(document.getElementById('chat'), 1);
+    document.getElementById('reload').addEventListener('click', function () { reload(1); });
+
+    document.getElementById('blank').addEventListener('click', function () {
+      var tab = window.open('about:blank', '_blank');
+      if (!tab) {
+        note.textContent = 'Your browser blocked the new tab. Allow pop-ups here and try again.';
+        return;
+      }
+      var frame = copyFrame();
+      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0';
+      tab.document.body.style.cssText = 'margin:0;background:#1d1729';
+      tab.document.body.appendChild(frame);
+    });
+  </script>
+</body>
+</html>
