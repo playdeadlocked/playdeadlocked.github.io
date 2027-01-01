@@ -1,0 +1,362 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.wild_raccoon",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.39,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0,
+      7,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        4,
+        -6
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        27,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hip",
+     "parent": "body",
+     "pivot": [
+      0,
+      8,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        5,
+        0
+       ],
+       "size": [
+        7,
+        7,
+        6
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_l",
+     "parent": "hip",
+     "pivot": [
+      2.5,
+      7,
+      4.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.5,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        7,
+        3
+       ],
+       "uv": [
+        48,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_r",
+     "parent": "hip",
+     "pivot": [
+      -2.5,
+      7,
+      4.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        7,
+        3
+       ],
+       "uv": [
+        0,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail_1",
+     "parent": "hip",
+     "pivot": [
+      0,
+      10.5,
+      7
+     ],
+     "rotation": [
+      -18,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        8.5,
+        6
+       ],
+       "size": [
+        4,
+        4,
+        6
+       ],
+       "uv": [
+        27,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail_2",
+     "parent": "tail_1",
+     "pivot": [
+      0,
+      10.5,
+      12
+     ],
+     "rotation": [
+      8,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        9,
+        12
+       ],
+       "size": [
+        3,
+        3,
+        6
+       ],
+       "uv": [
+        36,
+        24
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "parent": "body",
+     "pivot": [
+      0,
+      8,
+      -6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        5,
+        -10
+       ],
+       "size": [
+        7,
+        5,
+        4
+       ],
+       "uv": [
+        13,
+        24
+       ]
+      },
+      {
+       "origin": [
+        -1.5,
+        5,
+        -13
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "uv": [
+        0,
+        33
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ear_l",
+     "parent": "head",
+     "pivot": [
+      2,
+      10,
+      -7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -14
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1,
+        10,
+        -8
+       ],
+       "size": [
+        2,
+        2,
+        1
+       ],
+       "uv": [
+        55,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ear_r",
+     "parent": "head",
+     "pivot": [
+      -2,
+      10,
+      -7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      14
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        10,
+        -8
+       ],
+       "size": [
+        2,
+        2,
+        1
+       ],
+       "uv": [
+        13,
+        34
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_l",
+     "parent": "body",
+     "pivot": [
+      2,
+      5,
+      -3.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1,
+        0,
+        -4.5
+       ],
+       "size": [
+        2,
+        5,
+        2
+       ],
+       "uv": [
+        55,
+        24
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_r",
+     "parent": "body",
+     "pivot": [
+      -2,
+      5,
+      -3.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        0,
+        -4.5
+       ],
+       "size": [
+        2,
+        5,
+        2
+       ],
+       "uv": [
+        0,
+        25
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

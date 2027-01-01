@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolt: a voxel horror game with nineteen modes</title>
+  <meta name="description" content="A voxel horror game made of nineteen. Get out of a hospital before six, ride a lift up a hundred floors, pay a debt with whatever you pull out of the sea. Alone or with friends, free in your browser.">
+  <link rel="canonical" href="https://playdeadlocked.github.io/">
+  <meta name="theme-color" content="#06080c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bolt">
+  <meta property="og:title" content="Bolt: nineteen doors, something behind each">
+  <meta property="og:description" content="A voxel horror game made of nineteen. Get out of a hospital before six, ride a lift up a hundred floors, pay a debt with whatever you pull out of the sea. Alone or with friends, free in your browser.">
+  <meta property="og:url" content="https://playdeadlocked.github.io/">
+  <meta property="og:image" content="https://playdeadlocked.github.io/press/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Five doors, a monster behind each, and the name Bolt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23141414'/%3E%3Crect x='3' y='2' width='10' height='9' fill='%23c9c3b5'/%3E%3Crect x='4' y='5' width='3' height='3' fill='%23101010'/%3E%3Crect x='9' y='5' width='3' height='3' fill='%23101010'/%3E%3Crect x='3' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='7' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='11' y='11' width='2' height='3' fill='%23c9c3b5'/%3E%3Crect x='6' y='8' width='4' height='2' fill='%238a0f0f'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/press/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/DeadlockedPixel.woff" as="font" type="font/woff" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Bolt","url":"https://playdeadlocked.github.io/","image":"https://playdeadlocked.github.io/press/og.jpg","description":"A voxel horror game with nineteen modes, each with its own place, monsters and way out.","genre":["Horror","Survival horror"],"gamePlatform":["Web browser","Windows","macOS","Linux"],"applicationCategory":"Game","operatingSystem":"Windows, macOS, Linux","playMode":["SinglePlayer","CoOp"],"softwareVersion":"26.18","author":{"@type":"Organization","name":"Darknode"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="module" crossorigin src="/assets/landing-EOKxK-9j.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/site-Bdwf61Cs.js">
+  <link rel="modulepreload" crossorigin href="/assets/journalData-DlTV_tb8.js">
+  <link rel="stylesheet" crossorigin href="/assets/landing-CFY8HuRW.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="moved" id="moved" hidden></p>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Bolt home">
+      <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="9" fill="#d6d9e0"/><rect x="4" y="5" width="3" height="3" fill="#06080c"/><rect x="9" y="5" width="3" height="3" fill="#06080c"/><rect x="3" y="11" width="2" height="3" fill="#d6d9e0"/><rect x="7" y="11" width="2" height="3" fill="#d6d9e0"/><rect x="11" y="11" width="2" height="3" fill="#d6d9e0"/><rect x="6" y="8" width="4" height="2" fill="#d4313f"/></svg>
+      <span class="flicker">Bolt</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">The game</a>
+      <a href="#modes">Modes</a>
+      <a href="#downloads">Download</a>
+      <a href="#questions">Questions</a>
+      <a href="#changelog">Changelog</a>
+    </nav>
+    <div class="nav-end">
+      <button class="sound" id="sound-btn" type="button" aria-pressed="false" title="Ambient sound (off)">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" fill="currentColor" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="off" fill="currentColor" d="M11 6h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm-2 2h1v-1h-1zm2-2h1V7h-1zm-1 1h1v1h-1zm1 1h1v1h-1z"/></svg>
+        <span class="sound-label">Sound off</span>
+      </button>
+      <a class="btn small" href="/play/">Play</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="fog fog-back"></div>
+        <canvas id="ash"></canvas>
+        <div class="grain"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Voxel horror<span class="sep">/</span>Free<span class="sep">/</span><span id="ver-tag">Version 26.18</span></p>
+        <h1 id="hero-title">Nineteen doors.<br><span class="accent flicker-slow">Something behind each.</span></h1>
+        <p class="lede">Bolt is a horror game made of nineteen. Every mode has its own place, its own monsters and its own way out. Slip out of a hospital before six. Ride a lift up a hundred floors. Pay a debt with whatever you pull out of the sea. Go alone, or bring friends.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="/play/">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+            Play in your browser
+          </a>
+          <a class="btn ghost" id="dl-main" href="#downloads">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7.6l2.6-2.6L13 7.4 8 12.4 3 7.4 4.4 6 7 8.6zM2 13h12v2H2z"/></svg>
+            <span id="dl-main-label">Download</span>
+          </a>
+        </div>
+
+        <ul class="platforms" aria-label="Launcher platforms">
+          <li data-os="win"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 2.5l5.7-.8v5.6H1zm6.5-.9L15 .5v6.8H7.5zM1 8.2h5.7v5.6L1 13zm6.5 0H15V15l-7.5-1.1z"/></svg>Windows</li>
+          <li data-os="mac"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.9 2-1.7.7-1 .9-1.9.9-1.9s-1.8-.7-1.8-3.1zM9.6 3.6c.5-.6.8-1.4.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2.1.8.1 1.5-.4 2-1z"/></svg>macOS</li>
+          <li data-os="linux"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1C6.3 1 5.5 2.4 5.5 4c0 1-.2 1.7-.9 2.7C3.7 8 3 9.3 3 10.6c0 .5.1.9.3 1.2-.6.4-1.3.6-1.3 1.3 0 .9 1.6.9 2.6 1.4.9.4 1.6.5 2.1-.1.4.1.8.1 1.3.1s.9 0 1.3-.1c.5.6 1.2.5 2.1.1 1-.5 2.6-.5 2.6-1.4 0-.7-.7-.9-1.3-1.3.2-.3.3-.7.3-1.2 0-1.3-.7-2.6-1.6-3.9-.7-1-.9-1.7-.9-2.7C10.5 2.4 9.7 1 8 1zm-1 3.2c.3 0 .5.3.5.7s-.2.7-.5.7-.5-.3-.5-.7.2-.7.5-.7zm2 0c.3 0 .5.3.5.7s-.2.7-.5.7-.5-.3-.5-.7.2-.7.5-.7zM8 6.2l1.3.8L8 7.8 6.7 7z"/></svg>Linux</li>
+        </ul>
+        <p class="meta" id="dl-meta">For Windows, macOS and Linux</p>
+      </div>
+
+      <nav class="slats" aria-label="Five of the modes">
+          <a class="slat slat-getwellsoon" href="/play/?mode=getwellsoon"><img src="/textures/title/getwellsoon.webp" width="1440" height="1440" alt="" decoding="async"><span>Get Well Soon</span></a>
+          <a class="slat slat-trickortreat" href="/play/?mode=trickortreat"><img src="/textures/title/trickortreat.webp" width="1440" height="1440" alt="" decoding="async"><span>Trick or Treat</span></a>
+          <a class="slat slat-floodmark" href="/play/?mode=floodmark"><img src="/textures/title/floodmark.webp" width="1440" height="1440" alt="" decoding="async"><span>Floodmark</span></a>
+          <a class="slat slat-closingtime" href="/play/?mode=closingtime"><img src="/textures/title/closingtime.webp" width="1440" height="1440" alt="" decoding="async"><span>Closing Time</span></a>
+          <a class="slat slat-goingup" href="/play/?mode=goingup"><img src="/textures/title/goingup.webp" width="1440" height="1440" alt="" decoding="async"><span>Going Up</span></a>
+      </nav>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">A horror game first</h2>
+      <p class="section-sub">The world is made of voxels because that is how we like our monsters: square, wrong, and close enough to count the teeth. It is not a mod, and it is not a building game with zombies added at night.</p>
+      <ul class="facts">
+        <li><b>Every mode is its own game</b><span>The hospital runs on your heartbeat. The train runs on tickets. The drowned town runs on the tide. What you learned behind one door will not save you behind the next.</span></li>
+        <li><b>They have to find you</b><span>Some hunt by sound, some by sight, some by smell. Hide before they see you and they have lost you. Hide while they are watching and they come in after you.</span></li>
+        <li><b>You are not the strong one</b><span>Sixteen of the nineteen modes have no guns. You listen, you learn the rules of whatever is out there, and you pick your moment.</span></li>
+        <li><b>Better with somebody watching your back</b><span>Every mode can be played with friends. In Hardcore you have three minutes to reach whoever goes down.</span></li>
+      </ul>
+    </section>
+
+    <section class="band" id="modes" aria-labelledby="modes-title">
+      <h2 class="section-title" id="modes-title">Pick a door</h2>
+      <p class="section-sub">Nineteen modes, each with its own rules. Everything you see here was filmed in the game.</p>
+      <section class="door-group" id="get-out" aria-labelledby="get-out-t">
+        <h3 class="group-title" id="get-out-t">Get out</h3>
+        <p class="group-sub">You are locked in somewhere. Learn the place, learn who is in it, and find the way out.</p>
+        <div class="modes">
+        <article class="mode lead mode-goingup">
+          <div class="clip" data-clip="mode-goingup"><img src="/landing/mode-goingup.webp" width="800" height="500" loading="lazy" decoding="async" alt="Going Up: something standing in the open doors of an old lift, looking at you"></div>
+          <div class="mode-body">
+            <h3>Going Up</h3>
+            <p>You stepped into a lift to get out of the rain, and it went up. There are a hundred floors, no two alike, and every button is locked but one. Do what a floor asks of you, and the key to the next one is yours. Something lives on every one of them, and it is never the same.</p>
+            <ul class="tags"><li>A hundred floors</li><li>A different monster on each</li><li>One to four players</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=goingup">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-getwellsoon">
+          <div class="clip" data-clip="mode-getwellsoon"><img src="/landing/mode-getwellsoon.webp" width="800" height="500" loading="lazy" decoding="async" alt="Get Well Soon: a surgeon standing over you in a dark hospital corridor"></div>
+          <div class="mode-body">
+            <h3>Get Well Soon</h3>
+            <p>You wake in an old hospital at one in the morning, strapped to a bed, with a band on your wrist that beeps with your heart. You are not ill. Slip the straps, stay out of the light, keep your heart quiet and find a way out before six.</p>
+            <ul class="tags"><li>Keep your heart quiet</li><li>Hide and listen</li><li>Out before six</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=getwellsoon">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-mindthegap">
+          <div class="clip" data-clip="mode-mindthegap"><img src="/landing/mode-mindthegap.webp" width="800" height="500" loading="lazy" decoding="async" alt="Mind the Gap: the ticket inspector leaning toward you in a dark carriage on a night train"></div>
+          <div class="mode-body">
+            <h3>Mind the Gap</h3>
+            <p>You fell asleep on the last train, and it has not stopped for the night. Every few minutes it pulls in somewhere with no name you know. Take what you can carry, be back aboard before the doors close, and count who got on. Work your way forward, one carriage at a time.</p>
+            <ul class="tags"><li>Back before the doors close</li><li>Check their tickets</li><li>The whole train comes with you</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=mindthegap">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-closingtime">
+          <div class="clip" data-clip="mode-closingtime"><img src="/landing/mode-closingtime.webp" width="800" height="500" loading="lazy" decoding="async" alt="Closing Time: the cracked face of a shop dummy close up, in a dark shopping centre at night"></div>
+          <div class="mode-body">
+            <h3>Closing Time</h3>
+            <p>You are locked in a shopping centre after closing. The dummies in the shops only move when nobody is looking. Bring the power back one floor at a time, open the shutters before morning, and make sure somebody always keeps watch.</p>
+            <ul class="tags"><li>Do not look away</li><li>Floor by floor, light by light</li><li>Out before morning</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=closingtime">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-lastperiod">
+          <div class="clip" data-clip="mode-lastperiod"><img src="/landing/mode-lastperiod.webp" width="800" height="500" loading="lazy" decoding="async" alt="Last Period: the principal leaning toward you in a dark school corridor"></div>
+          <div class="mode-body">
+            <h3>Last Period</h3>
+            <p>You nodded off in evening class. The doors are locked, the last bell never rang, and the staff are still on duty. Each of them hunts in a different way. Read the timetable, get your report card signed, and be out before the last period is over.</p>
+            <ul class="tags"><li>Know who is where, and when</li><li>Mind what you leave behind</li><li>One to four players</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=lastperiod">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-cavein">
+          <div class="clip" data-clip="mode-cavein"><img src="/landing/mode-cavein.webp" width="800" height="500" loading="lazy" decoding="async" alt="Cave-In: a pale creature without eyes, its mouth open, in a mine tunnel under one oil lamp"></div>
+          <div class="mode-body">
+            <h3>Cave-In</h3>
+            <p>The gallery came down behind you and you wake at the bottom of the mine with an oil lamp, a pick and a canary in a cage. The only way out is up. Keep your lamp fed, watch the bird for bad air, and when the rock starts knocking, get clear or prop it. Dig your way up to daylight.</p>
+            <ul class="tags"><li>Light runs out</li><li>Listen to the rock</li><li>Dig up to daylight</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=cavein">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-sametimetomorrow">
+          <div class="clip" data-clip="mode-sametimetomorrow"><img src="/landing/mode-sametimetomorrow.webp" width="800" height="500" loading="lazy" decoding="async" alt="Same Time Tomorrow: somebody staring at you on the main street of a small town in the evening"></div>
+          <div class="mode-body">
+            <h3>Same Time Tomorrow</h3>
+            <p>You are stuck in a small town, and the bridge is up. Whatever you do today, you will do again tomorrow, step for step, whether you are there or not. Keep a diary, plan your days, and do not let yourself see you. You may need a hand from yesterday.</p>
+            <ul class="tags"><li>Every day comes back</li><li>Read your diary</li><li>One to four players</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=sametimetomorrow">Play now</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="door-group" id="last" aria-labelledby="last-t">
+        <h3 class="group-title" id="last-t">Last the nights</h3>
+        <p class="group-sub">Nobody is coming to let you out. Stay alive until the thing you are waiting for arrives.</p>
+        <div class="modes">
+        <article class="mode lead mode-outbreak">
+          <div class="clip" data-clip="mode-outbreak"><img src="/landing/mode-outbreak.webp" width="800" height="500" loading="lazy" decoding="async" alt="Infected with torn faces coming straight at you out of a dark field at dusk"></div>
+          <div class="mode-body">
+            <h3>Outbreak</h3>
+            <p>Parasites, guns and a world that rots under your feet. Twelve kinds of infected, some that dig through walls, labs under the ground where it started, and the Plague Heart, a boss that only rises on the worst nights.</p>
+            <ul class="tags"><li>Twelve infected types</li><li>Over thirty guns</li><li>Boss: the Plague Heart</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=outbreak">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-silentnight">
+          <div class="clip" data-clip="mode-silentnight"><img src="/landing/mode-silentnight.webp" width="800" height="500" loading="lazy" decoding="async" alt="Silent Night: a tall old man staring at you in front of a lit Christmas tree"></div>
+          <div class="mode-body">
+            <h3>Silent Night</h3>
+            <p>The village is snowed in and nobody is home. There is a fire laid, a string of lights over the door, and a calendar with seven doors left to open. By day, dig through the drifts, cut wood and search the empty houses. When the sun goes, bolt the door, feed the hearth and keep the lights on. Seven nights to Christmas.</p>
+            <ul class="tags"><li>Keep the lights on</li><li>Bolt the door at dusk</li><li>Seven nights to Christmas</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=silentnight">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-trickortreat">
+          <div class="clip" data-clip="mode-trickortreat"><img src="/landing/mode-trickortreat.webp" width="800" height="500" loading="lazy" decoding="async" alt="Trick or Treat: a scarecrow leaning toward you out of tall corn under a huge orange moon"></div>
+          <div class="mode-body">
+            <h3>Trick or Treat</h3>
+            <p>A farm in endless corn, and every night the corn stands closer to your door. Leave the table the treat it asks for before dusk, or something walks out of the field to play its trick. The scarecrows only move when nobody is looking.</p>
+            <ul class="tags"><li>The corn comes nearer</li><li>Pay the table or be hunted</li><li>The Hunting Moon on night 8</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=trickortreat">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-iceage">
+          <div class="clip" data-clip="mode-iceage"><img src="/landing/mode-iceage.webp" width="800" height="500" loading="lazy" decoding="async" alt="Ice Age: a frozen face staring at you out of the snow, one lit cabin window behind it"></div>
+          <div class="mode-body">
+            <h3>Ice Age</h3>
+            <p>The days get shorter until, for three days, the sun does not come up at all. You need a burning stove to live through the night, and everything that hunts here can feel it. When you hear three bells, put your fire out.</p>
+            <ul class="tags"><li>Heat keeps you alive</li><li>Heat gives you away</li><li>Last until the sun returns</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=iceage">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-floodmark">
+          <div class="clip" data-clip="mode-floodmark"><img src="/landing/mode-floodmark.webp" width="800" height="500" loading="lazy" decoding="async" alt="Floodmark: a drowned face close up in a flooded street at dusk, more of them standing in the water behind"></div>
+          <div class="mode-body">
+            <h3>Floodmark</h3>
+            <p>At noon the sea goes out and you can walk the drowned streets. At midnight it comes back, higher every night. Whatever lives in it feels every step you take in the water. Be somewhere very high when the King Tide comes.</p>
+            <ul class="tags"><li>A real tide</li><li>The water feels you move</li><li>The King Tide on night 10</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=floodmark">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-afterglow">
+          <div class="clip" data-clip="mode-afterglow"><img src="/landing/mode-afterglow.webp" width="800" height="500" loading="lazy" decoding="async" alt="Ashfall: a Blistered face close up on a dead road at night, under a yellow haze, ruined towers behind"></div>
+          <div class="mode-body">
+            <h3>Ashfall</h3>
+            <p>A wasteland under falling ash. Wake in a concrete shelter and try to last 100 days. Radiation builds every hour under open sky, storms send everything running for a roof, and what lives under the ash is waiting for a careless step.</p>
+            <ul class="tags"><li>Survive 100 days</li><li>Radiation and storms</li><li>Over a dozen creatures</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=afterglow">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-heatwave">
+          <div class="clip" data-clip="mode-heatwave"><img src="/landing/mode-heatwave.webp" width="800" height="500" loading="lazy" decoding="async" alt="Heatwave: a dried-out face turned toward you on open sand, a brown wall of dust behind it"></div>
+          <div class="mode-body">
+            <h3>Heatwave</h3>
+            <p>The heatwave is in its eleventh year, and it has not rained once. The water sinks a little lower every day, the noon sun wants yours, and what lives in the sand hears every step you take. Stay on rock, watch the sky for dust, and find out what the old weather station was built for.</p>
+            <ul class="tags"><li>Stay on rock</li><li>Every drop counts</li><li>One to four players</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=heatwave">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-breakout">
+          <div class="clip" data-clip="mode-breakout"><img src="/landing/mode-breakout.webp" width="800" height="500" loading="lazy" decoding="async" alt="SCP: Breakout: SCP-682 with its jaws open, in an overgrown square before the prison"></div>
+          <div class="mode-body">
+            <h3>SCP: Breakout</h3>
+            <p>They broke out. Your city is empty and green, and in the middle of it stands the prison they came from. In a hundred days a helicopter lands on its roof. Each of them follows its own rules, and the files tell you which.</p>
+            <ul class="tags"><li>A hundred days</li><li>Know your file</li><li>One to four players</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=breakout">Play now</a>
+            <details class="mode-credit"><summary>From the SCP Wiki, CC BY-SA 3.0: who wrote it</summary><p><a href="https://scp-wiki.wikidot.com/scp-173" rel="noopener">&quot;SCP-173&quot;</a> by Moto42; <a href="https://scp-wiki.wikidot.com/scp-096" rel="noopener">&quot;SCP-096&quot;</a> by Dr Dan; <a href="https://scp-wiki.wikidot.com/scp-049" rel="noopener">&quot;SCP-049&quot;</a> by Gabriel Jade, rewritten by djkaktus &amp; Gabriel Jade; <a href="https://scp-wiki.wikidot.com/scp-106" rel="noopener">&quot;SCP-106&quot;</a> by Dr Gears; <a href="https://scp-wiki.wikidot.com/scp-682" rel="noopener">&quot;SCP-682&quot;</a> by Dr Gears and Epic Phail Spy; <a href="https://scp-wiki.wikidot.com/scp-939" rel="noopener">&quot;SCP-939&quot;</a> by Adam Smascher and EchoFourDelta; <a href="https://scp-wiki.wikidot.com/scp-966" rel="noopener">&quot;SCP-966&quot;</a> by Enma Ai; <a href="https://scp-wiki.wikidot.com/scp-457" rel="noopener">&quot;SCP-457&quot;</a> by agatharights; <a href="https://scp-wiki.wikidot.com/scp-008" rel="noopener">&quot;SCP-008&quot;</a> by author unknown; <a href="https://scp-wiki.wikidot.com/scp-1048" rel="noopener">&quot;SCP-1048&quot;</a> by trennerdios; <a href="https://scp-wiki.wikidot.com/scp-079" rel="noopener">&quot;SCP-079&quot;</a> by author unknown; <a href="https://scp-wiki.wikidot.com/scp-999" rel="noopener">&quot;SCP-999&quot;</a> by ProfSnider; <a href="https://scp-wiki.wikidot.com/scp-131" rel="noopener">&quot;SCP-131&quot;</a> by author unknown; <a href="https://scp-wiki.wikidot.com/scp-500" rel="noopener">&quot;SCP-500&quot;</a> by snorlison; <a href="https://scp-wiki.wikidot.com/scp-914" rel="noopener">&quot;SCP-914&quot;</a> by Dr Gears; <a href="https://scp-wiki.wikidot.com/scp-294" rel="noopener">&quot;SCP-294&quot;</a> by Arcibi; <a href="https://scp-wiki.wikidot.com/scp-207" rel="noopener">&quot;SCP-207&quot;</a> by Aeish; <a href="https://scp-wiki.wikidot.com/scp-714" rel="noopener">&quot;SCP-714&quot;</a> by Arcalane; <a href="https://scp-wiki.wikidot.com/object-classes" rel="noopener">&quot;Task forces and object classes&quot;</a> by the SCP Wiki. Changed for this game: blocky models, new sounds, game rules. All of this mode is released under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener">CC BY-SA 3.0</a>.</p></details>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="door-group" id="out-there" aria-labelledby="out-there-t">
+        <h3 class="group-title" id="out-there-t">Out there</h3>
+        <p class="group-sub">No walls and no doors. Something bigger than you lives here.</p>
+        <div class="modes">
+        <article class="mode lead mode-outofyourdepth">
+          <div class="clip" data-clip="mode-outofyourdepth"><img src="/landing/mode-outofyourdepth.webp" width="800" height="500" loading="lazy" decoding="async" alt="Out of Your Depth: an old diving suit drifting toward you over the sea bed"></div>
+          <div class="mode-body">
+            <h3>Out of Your Depth</h3>
+            <p>There is a hole in the sea bed, and nobody has seen the bottom of it. You go down in a small submarine with a camera and a list of 25 things that are not right. Tick off three on a level and you are cleared for the next one down. Come up whenever you like.</p>
+            <ul class="tags"><li>25 things to find</li><li>Every sound carries</li><li>Room for four, just about</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=outofyourdepth">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-deepindebt">
+          <div class="clip" data-clip="mode-deepindebt"><img src="/landing/mode-deepindebt.webp" width="800" height="500" loading="lazy" decoding="async" alt="Deep in Debt: something pale that has climbed up to the deck of a small fishing boat at night, looking at you"></div>
+          <div class="mode-body">
+            <h3>Deep in Debt</h3>
+            <p>A small boat on open sea, in the dark, and a phone on the wall. You owe the Lender 999,999 yen and you have one hour. The only money out here is fish: catch them, gut them, sell them over the phone. And things come up out of the water to look at your lamps. Strong language, which you can turn off.</p>
+            <ul class="tags"><li>One hour to pay 999,999 yen</li><li>The Lender calls</li><li>Five endings</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=deepindebt">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-dino">
+          <div class="clip" data-clip="mode-dino"><img src="/landing/mode-dino.webp" width="800" height="500" loading="lazy" decoding="async" alt="An infected tyrannosaurus roaring over the overgrown tour road of an abandoned dinosaur park in a giant foggy forest"></div>
+          <div class="mode-body">
+            <h3>Parasitic Dino Survival</h3>
+            <p>A fogbound prehistoric basin with near-black nights. Nineteen dinosaurs, one of each, every one taken by a parasite called the Graft. The biggest stalks from cover, freezes when you look at it, and goes through trees to reach you.</p>
+            <ul class="tags"><li>19 species, one of each</li><li>No guns</li><li>Find a way out</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=dino">Play now</a>
+          </div>
+        </article>
+        <article class="mode mode-wild">
+          <div class="clip" data-clip="mode-wild"><img src="/landing/mode-wild.webp" width="800" height="500" loading="lazy" decoding="async" alt="A bear with its jaws open and one paw raised, right in front of you in a snowy forest at night"></div>
+          <div class="mode-body">
+            <h3>Wilderness Survival</h3>
+            <p>The quiet one. No monsters, just you, the north and what you make. Four seasons turn, and cold, thirst and hunger wear you down while you track animals, forge your own tools and get a roof up before winter.</p>
+            <ul class="tags"><li>Four seasons</li><li>33 wild animals</li><li>No monsters</li></ul>
+            <a class="btn play small-btn" href="/play/?mode=wild">Play now</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <details class="more" id="journal"><summary>Meet the nineteen dinosaurs</summary>
+        <p class="section-sub">Every animal in Parasitic Dino is one of a kind, and every one carries the Graft. Notes from the journal in the game.</p>
+        <div class="species" id="species"></div>
+      </details>
+    </section>
+
+    <section class="band launcher" id="launcher" aria-labelledby="perf-title">
+      <div class="card">
+        <p class="card-kicker">Desktop launcher</p>
+        <h2 id="perf-title"><span class="accent">Faster</span> than the browser.</h2>
+        <p class="card-text">The launcher runs the same game from files on your disk, on your fast graphics card, with no browser frame cap.</p>
+        <div class="meter">
+          <div class="meter-head"><span>This browser, right now</span><span><b id="fps-now">--</b> fps</span></div>
+          <div class="bar"><i id="fps-bar"></i></div>
+          <p class="meter-note">Measured live on this page. Browsers hold games to your screen's refresh rate.</p>
+        </div>
+      </div>
+      <ul class="perks">
+        <li><b>Uncapped frame rate</b><span>No vsync limit; the game runs as fast as your hardware allows.</span></li>
+        <li><b>High-performance GPU</b><span>Laptops with two graphics chips use the fast one.</span></li>
+        <li><b>Starts instantly, plays offline</b><span>Nothing to download each time you play.</span></li>
+      </ul>
+    </section>
+
+    <section class="band" id="downloads" aria-labelledby="dl-title">
+      <h2 class="section-title" id="dl-title">Downloads</h2>
+      <p class="section-sub" id="dl-status">Checking for the latest launcher release...</p>
+      <div class="dl-grid">
+        <a class="dl" data-asset="DEADLOCKED-Launcher-Setup.exe" data-os="win"><span class="dl-os">Windows</span><span class="dl-kind">Installer (.exe)</span><span class="dl-size"></span></a>
+        <a class="dl" data-asset="DEADLOCKED-Launcher-Portable.exe" data-os="win"><span class="dl-os">Windows</span><span class="dl-kind">Portable (.exe), no install</span><span class="dl-size"></span></a>
+        <a class="dl" data-asset="DEADLOCKED-Launcher-mac-arm64.dmg" data-os="mac"><span class="dl-os">macOS</span><span class="dl-kind">Apple silicon (.dmg)</span><span class="dl-size"></span></a>
+        <a class="dl" data-asset="DEADLOCKED-Launcher-mac-x64.dmg" data-os="mac"><span class="dl-os">macOS</span><span class="dl-kind">Intel (.dmg)</span><span class="dl-size"></span></a>
+        <a class="dl" data-asset="DEADLOCKED-Launcher.AppImage" data-os="linux"><span class="dl-os">Linux</span><span class="dl-kind">AppImage, any distro</span><span class="dl-size"></span></a>
+        <a class="dl" data-asset="DEADLOCKED-Launcher.deb" data-os="linux"><span class="dl-os">Linux</span><span class="dl-kind">Debian / Ubuntu (.deb)</span><span class="dl-size"></span></a>
+      </div>
+      <p class="section-sub">No install needed to try it: <a href="/play/">play in your browser</a>. Browser saves stay in this browser; launcher saves stay on your computer.</p>
+    </section>
+
+    <section class="band" id="questions" aria-labelledby="qa-title">
+      <h2 class="section-title" id="qa-title">Questions</h2>
+      <div class="qas">
+        <details class="qa"><summary>Is it a mod, or a copy of another block game?</summary><p>No. Bolt is a game of its own. It has its own code, its own creatures, its own art and its own rules, and it needs no other game to run.</p><p>It is made of voxels, and in some modes you dig, craft and board up a door, so a few of the controls will feel familiar. The game around them will not. Building is a way to stay alive here, not the point. The point is a place, something in it, and a way to get through.</p></details>
+        <details class="qa"><summary>Is this the game that was called DEADLOCKED?</summary><p>Yes. It has a new name and a new logo. It is the same game at the same address, and your worlds and settings are where you left them.</p></details>
+        <details class="qa"><summary>Was AI used to make it?</summary><p>Yes, and we would rather tell you than have you guess. The code was written with AI tools, and so were the scripts that carve the monsters, paint the textures and make many of the sounds. There are no pictures from an image generator in it and no generated voices or music. What gets built, what gets thrown out and when something is good enough is decided by a person who plays it.</p></details>
+        <details class="qa"><summary>What does it cost?</summary><p>Nothing. It is free in the browser and free to download. There are no ads, no purchases and no account.</p></details>
+        <details class="qa"><summary>Can I play with friends?</summary><p>Yes. Open your world to friends and give them the code. Everyone needs the same version of the game.</p></details>
+        <details class="qa"><summary>What do I need to run it?</summary><p>A computer with a mouse and a keyboard, and an up to date browser. A graphics card helps, and the game turns its own settings down on slower machines. Phones and tablets are not supported.</p></details>
+        <details class="qa"><summary>How scary is it? Who is it for?</summary><p>It is a horror game for teenagers and adults, not for children. There is blood, body horror, dark places, sudden attacks and flickering light. If flashing light can harm you, please do not play it. One mode has strong language, which you can turn off, and one mode, Wilderness, has no monsters at all.</p></details>
+        <details class="qa"><summary>Can I stream it or make videos?</summary><p>Please do, and you may earn money with them. There are pictures and facts on the <a href="/press/">press page</a>.</p></details>
+        <details class="qa"><summary>Where are my worlds kept?</summary><p>On your own computer. In the browser they stay in that browser, so clearing its data removes them. You can save any world to a file from the world list.</p></details>
+      </div>
+    </section>
+
+    <section class="band" id="changelog" aria-labelledby="cl-title">
+      <h2 class="section-title" id="cl-title">What is new</h2>
+      <div id="changes" class="changes"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Bolt</span>
+    <a href="/play/">Play</a>
+    <a href="/press/">Press</a>
+    <a href="/credits/">Credits</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="https://github.com/playdeadlocked/playdeadlocked.github.io/issues">Contact</a>
+    <p>&copy; 2027 Darknode. Bolt is an independent game. It is not made by, linked to or approved by the makers of any other game.</p>
+  </footer>
+
+</body>
+</html>
